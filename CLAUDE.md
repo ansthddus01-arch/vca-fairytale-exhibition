@@ -395,8 +395,14 @@ Downloads/PSD/                   (2026-11-29 폴더 다시 이동 — 아래 구
 ---
 
 ## 8-0. 저장소·배포 (2026-11-29 사용자 결정)
-- GitHub **공개(Public)** 레포 `vca-fairytale-exhibition`, Vercel 배포 **누구나 접속**(포트폴리오용). 공식 사진·브랜드가 들어 있다는 점은 안내 후 사용자가 공개로 결정
-- 진행 중 — 끝나면 주소·배포 방법 기록
+- GitHub **공개(Public)** 레포 `vca-fairytale-exhibition`, Vercel 배포 **누구나 접속**(포트폴리오용). 공식 사진·브랜드가 들어 있다는 점은 안내 후 사용자가 공개로 결정 (README 에 비공식·저작권 안내)
+- 레포: https://github.com/ansthddus01-arch/vca-fairytale-exhibition (브랜치 `main`, 저장소 루트 = 이 폴더)
+- 배포: **https://vca-fairytale-exhibition.vercel.app** (Vercel 팀 `ansthddus`, 프로젝트 `vca-fairytale-exhibition`, Root Directory `web`, Next.js, 루트 밖 파일 허용 — 빌드 전 `../assets` 복사)
+- **배포 방법 = GitHub 에 push 하면 자동 배포** (`git add -A; git commit -m "..."; git push`). 상태 확인 `vercel ls vca-fairytale-exhibition --scope ansthddus`
+- 레포에서 빠지는 것(.gitignore): node_modules·.next·public/assets·layout(빌드 때 생성), tools/_inspect, _archive, reference/official 원본 사진(출처는 manifest.json 에)
+- 커밋 작성자 = GitHub 계정명 + GitHub noreply 이메일 (개인 이메일 노출 안 함, 레포 로컬 설정)
+- 설치: Git 2.56.1, GitHub CLI 2.104.0 (`C:\Program Files\GitHub CLI\gh.exe`), Vercel CLI 65.16.0 (npm 전역). 사용자 입력창(`!`)에서 쓸 땐 PATH 갱신 먼저: `$env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')`
+- 주의: 배포 사이트(production)에서는 개발용 기능이 꺼짐 — `/?at=collection` 바로가기, `window.__journey`(check-journey.mjs 가 읽는 값). 배포 사이트 여정 확인은 `BASE=<주소> WHEEL=120 node scripts/shots.mjs /`
 
 ## 8-1. 어디를 고치면 되나 (2026-11-29 코드 정리 후)
 

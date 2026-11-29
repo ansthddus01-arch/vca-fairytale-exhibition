@@ -5,6 +5,7 @@
 //   WAIT     로드 후 추가 대기 ms (기본 6000. `/?at=collection` 은 14000 권장)
 //   MX, MY   마우스 위치 (호버)
 //   CLICK=1  그 위치 클릭
+//   WHEEL    n = 마우스 휠을 아래로 n칸 (여정 진행 확인)
 //   THEN     "x,y" = 클릭 뒤 마우스를 이 위치로 옮김 (패럴랙스 없이 비교할 때 화면 가운데로)
 //   AFTER    "0,1500" = 마우스 이동/클릭 뒤 찍을 시점들(ms). 여러 장 → OUT_<ms>.png
 //   OUT      파일 이름 (기본 경로에서 만듦) → tools/_inspect/shot_<OUT>.png
@@ -73,6 +74,14 @@ try {
   if (hasMouse) {
     await page.mouse.move(Number(env.MX), Number(env.MY), { steps: 8 });
     if (env.CLICK === "1") await page.mouse.click(Number(env.MX), Number(env.MY));
+  }
+  // WHEEL=n = 마우스 휠을 아래로 n칸 굴림 (배포 사이트처럼 개발용 상태값이 없을 때 여정 확인)
+  if (env.WHEEL) {
+    await page.mouse.move(VW / 2, VH * 0.3);
+    for (let i = 0; i < Number(env.WHEEL); i++) {
+      await page.mouse.wheel({ deltaY: 120 });
+      await new Promise((r) => setTimeout(r, 90));
+    }
   }
   // THEN="x,y" = 클릭 뒤 마우스를 옮김 (예: 화면 가운데로 옮겨 패럴랙스 없이 비교)
   if (env.THEN) {
