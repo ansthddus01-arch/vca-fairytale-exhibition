@@ -28,3 +28,4 @@ _archive/
 Thumbs.db
 *.log
 .env*
+.vercel
