@@ -1,0 +1,222 @@
+{
+  "scene": "cinderella-detail",
+  "source": "반클리프 신데렐라_02.psd",
+  "width": 1920,
+  "height": 1080,
+  "parts": [
+    {
+      "id": "backdrop",
+      "file": "cinderella-detail/backdrop.webp",
+      "x": -39,
+      "y": -47,
+      "w": 1987,
+      "h": 1146,
+      "depth": -300,
+      "order": 0,
+      "layers": 861
+    },
+    {
+      "id": "carriage-r",
+      "file": "cinderella-detail/carriage-r.webp",
+      "x": 1461,
+      "y": 136,
+      "w": 80,
+      "h": 139,
+      "depth": -100,
+      "order": 877,
+      "layers": 22
+    },
+    {
+      "id": "carriage-l",
+      "file": "cinderella-detail/carriage-l.webp",
+      "x": 377,
+      "y": 136,
+      "w": 80,
+      "h": 139,
+      "depth": -100,
+      "order": 900,
+      "layers": 22
+    },
+    {
+      "id": "backdrop__2",
+      "file": "cinderella-detail/backdrop__2.webp",
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "depth": -300,
+      "order": 922,
+      "layers": 2
+    },
+    {
+      "id": "nav-prev",
+      "file": "cinderella-detail/nav-prev.webp",
+      "x": 490,
+      "y": 483,
+      "w": 48,
+      "h": 48,
+      "depth": 20,
+      "order": 925,
+      "layers": 3
+    },
+    {
+      "id": "nav-next",
+      "file": "cinderella-detail/nav-next.webp",
+      "x": 1382,
+      "y": 483,
+      "w": 48,
+      "h": 48,
+      "depth": 20,
+      "order": 929,
+      "layers": 3
+    },
+    {
+      "id": "case",
+      "file": "cinderella-detail/case.webp",
+      "x": 567,
+      "y": 112,
+      "w": 789,
+      "h": 929,
+      "depth": 0,
+      "order": 933,
+      "layers": 87
+    },
+    {
+      "id": "dots",
+      "file": "cinderella-detail/dots.webp",
+      "x": 937,
+      "y": 612,
+      "w": 47,
+      "h": 9,
+      "depth": 20,
+      "order": 1023,
+      "layers": 3
+    },
+    {
+      "id": "product",
+      "file": "cinderella-detail/product.webp",
+      "x": 844,
+      "y": 237,
+      "w": 233,
+      "h": 368,
+      "depth": 10,
+      "order": 1026,
+      "layers": 1
+    },
+    {
+      "id": "close",
+      "file": "cinderella-detail/close.webp",
+      "x": 1481,
+      "y": 105,
+      "w": 35,
+      "h": 34,
+      "depth": 20,
+      "order": 1036,
+      "layers": 6
+    }
+  ],
+  "texts": [
+    {
+      "id": "text-1",
+      "text": "피에르 아펠 워치, 38mm",
+      "bbox": [
+        752,
+        711,
+        1169,
+        753
+      ],
+      "path": "피에르 아펠 워치, 38mm",
+      "font": "MaruBuriot-Regular",
+      "size": 40.0,
+      "color": "#fdf1ca",
+      "tracking": -25,
+      "leading": null,
+      "align": "center"
+    },
+    {
+      "id": "text-2",
+      "text": "18K 화이트 골드, 다이아몬드",
+      "bbox": [
+        873,
+        777,
+        1046,
+        794
+      ],
+      "path": "18K 화이트 골드, 다이아몬드",
+      "font": "Pretendard-ExtraLight",
+      "size": 16.0,
+      "color": "#fdf1ca",
+      "tracking": -25,
+      "leading": null,
+      "align": "center"
+    },
+    {
+      "id": "text-3",
+      "text": "1949년 피에르 아펠이 디자인하고 자신의 이름을 따라 명명한 작품으로,",
+      "bbox": [
+        746,
+        833,
+        1172,
+        850
+      ],
+      "path": "1949년 피에르 아펠이 디자인하고 자신의 이름을 따라 명명한 작품으로, ",
+      "font": "Pretendard-ExtraLight",
+      "size": 16.0,
+      "color": "#fdf1ca",
+      "tracking": -25,
+      "leading": null,
+      "align": "center"
+    },
+    {
+      "id": "text-4",
+      "text": "반클리프 아펠의 우아함을 대표합니다.",
+      "bbox": [
+        846,
+        859,
+        1073,
+        874
+      ],
+      "path": "반클리프 아펠의 우아함을 대표합니다.",
+      "font": "Pretendard-ExtraLight",
+      "size": 16.0,
+      "color": "#fdf1ca",
+      "tracking": -25,
+      "leading": null,
+      "align": "center"
+    },
+    {
+      "id": "text-5",
+      "text": "장바구니 추가",
+      "bbox": [
+        813,
+        930,
+        919,
+        948
+      ],
+      "path": "장바구니 추가",
+      "font": "Pretendard-Medium",
+      "size": 20.0,
+      "color": "#fdf1ca",
+      "tracking": -25,
+      "leading": null,
+      "align": "center"
+    },
+    {
+      "id": "text-6",
+      "text": "전화 주문",
+      "bbox": [
+        1020,
+        932,
+        1092,
+        950
+      ],
+      "path": "전화 주문",
+      "font": "Pretendard-Medium",
+      "size": 20.0,
+      "color": "#02224a",
+      "tracking": -25,
+      "leading": null,
+      "align": "center"
+    }
+  ]
+}

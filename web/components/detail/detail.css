@@ -1,0 +1,37 @@
+/* 제품 상세(DetailClient) 전용 스타일.
+   globals.css 에 두면 개발 서버(Turbopack + Tailwind)가 고친 내용을 재시작 전까지 반영하지 않아 여기로 분리 (2026-11-27) */
+
+/* 페이지네이션 점 (Swiper Pagination 이 그림). PSD 점 5px, 색 = 동화별 --dot */
+.vca-dot {
+  position: relative;
+  width: var(--dot-size, 5px); /* PSD 점 크기 (신데렐라 9px, 나머지 5px) — DetailClient 가 PSD 점 그림에서 계산 */
+  height: var(--dot-size, 5px);
+  padding: 0;
+  border: 0;
+  border-radius: 9999px;
+  background: var(--dot, #fdf1ca);
+  opacity: 0.35;
+  pointer-events: auto;
+  cursor: pointer;
+  transition: opacity 0.5s;
+}
+.vca-dot::after {
+  /* 클릭 영역만 넓게 (점 크기는 디자인 그대로) */
+  content: "";
+  position: absolute;
+  inset: -8px;
+}
+.vca-dot-active {
+  opacity: 1;
+}
+
+/* 제품 넘김 (Swiper creative): 이전·다음 제품이 겹쳐 보이지 않게 (2026-11-27 사용자 피드백)
+   화살표·점·놓은 뒤의 넘김은 Swiper 가 CSS 전환으로 처리 → 투명도가 일정 속도로 교차해 두 제품이 동시에 보였음.
+   사라지는 제품은 넘김 시간의 앞 45% 안에 투명해지고, 나타나는 제품은 55% 이후에 나타남 (이동은 그대로 부드럽게) */
+.vca-swiper .swiper-slide {
+  transition-property: transform, opacity;
+  transition-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1), linear(0, 1 45%, 1);
+}
+.vca-swiper .swiper-slide.swiper-slide-active {
+  transition-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1), linear(0, 0 55%, 1);
+}

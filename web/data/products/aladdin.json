@@ -1,0 +1,50 @@
+{
+  "note": [
+    "알라딘 상세 — 향수 4개. 이름 = 공식 사이트(kr) 표기",
+    "순서 = 알라딘 씬 향수 순서 (components/three/AladdinWorld.tsx 의 PERFUMES 번호와 같아야 함)",
+    "사진 2장(gallery) = 정면 / 꽃 장식 클로즈업 — 상세 향수 아래 점 2개 (병과 상자 사진 -box.webp 는 사용자 요청 \"페이지네이션도 2개로\"에 따라 뺌)",
+    "설명 3줄 (상세 PSD 가 3줄): 가드니아 = 상세 PSD 문구 그대로(= 공식 설명). 나머지 = 공식 설명을 3줄로"
+  ],
+  "products": [
+    {
+      "id": "gardenia-petale",
+      "ref": "VCARN9CF00",
+      "name": "가드니아 페탈",
+      "material": "오 드 퍼퓸",
+      "description": ["반클리프 아펠이 좋아하는 계절인 봄을 향한 찬사를 담은", "가드니아 페탈은 꽃잎처럼 여린 향기와 시트러스 노트가", "감도는 신선한 그린 어코드로 가드니아 꽃을 섬세하게 재해석합니다."],
+      "image": "products/aladdin/gardenia-petale.webp",
+      "gallery": ["products/aladdin/gardenia-petale.webp", "products/aladdin/gardenia-petale-flower.webp"],
+      "tone": "#e9b46a"
+    },
+    {
+      "id": "fleur-de-nuit",
+      "ref": "VCARPSK800",
+      "name": "플레르 드 뉘",
+      "material": "오 드 퍼퓸",
+      "description": ["눈부신 햇살을 머금은 순백의 튜베로즈에서 영감을 받은", "플레르 드 뉘는 샌달우드와 바닐라 밀크, 화이트 머스크가", "튜베로즈의 풍성한 노트와 조화를 이루는 플로럴 앰버 향수입니다."],
+      "image": "products/aladdin/fleur-de-nuit.webp",
+      "gallery": ["products/aladdin/fleur-de-nuit.webp", "products/aladdin/fleur-de-nuit-flower.webp"],
+      "tone": "#d9894a"
+    },
+    {
+      "id": "california-reverie",
+      "ref": "VCARO6MY00",
+      "name": "캘리포니아 레브리",
+      "material": "오 드 퍼퓸",
+      "description": ["캘리포니아의 풍경에서 영감을 받은 캘리포니아 레브리는", "따사로운 햇살이 내리쬐는 자연의 아름다움을 떠올리게 하며,", "햇살을 머금은 삼박 자스민이 매혹적인 향기를 선사합니다."],
+      "image": "products/aladdin/california-reverie.webp",
+      "gallery": ["products/aladdin/california-reverie.webp", "products/aladdin/california-reverie-flower.webp"],
+      "tone": "#d8d7a0"
+    },
+    {
+      "id": "rose-rouge",
+      "ref": "VCARP3XE00",
+      "name": "로즈 루즈",
+      "material": "오 드 퍼퓸",
+      "description": ["반클리프 아펠이 화려한 장미에서 영감을 받아", "베티버와 패출리를 기반으로 호화로운 장미 향을", "고스란히 재현한 로즈 루즈를 선보입니다."],
+      "image": "products/aladdin/rose-rouge.webp",
+      "gallery": ["products/aladdin/rose-rouge.webp", "products/aladdin/rose-rouge-flower.webp"],
+      "tone": "#e39a7c"
+    }
+  ]
+}

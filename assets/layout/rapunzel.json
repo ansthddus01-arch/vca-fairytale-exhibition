@@ -1,0 +1,454 @@
+{
+  "scene": "rapunzel",
+  "source": "반클리프_라푼젤_01.psd",
+  "width": 1920,
+  "height": 1080,
+  "parts": [
+    {
+      "id": "sky",
+      "file": "rapunzel/sky.webp",
+      "x": -95,
+      "y": -50,
+      "w": 2128,
+      "h": 1130,
+      "depth": -800,
+      "order": 2,
+      "layers": 6
+    },
+    {
+      "id": "smoke",
+      "file": "rapunzel/smoke.webp",
+      "x": 66,
+      "y": 193,
+      "w": 1802,
+      "h": 653,
+      "depth": -200,
+      "order": 9,
+      "layers": 12
+    },
+    {
+      "id": "stars",
+      "file": "rapunzel/stars.webp",
+      "x": 91,
+      "y": 129,
+      "w": 1718,
+      "h": 596,
+      "depth": -500,
+      "order": 22,
+      "layers": 42,
+      "stars": [
+        [
+          271.0,
+          137.0,
+          3.78,
+          1.0
+        ],
+        [
+          1320.0,
+          137.0,
+          3.61,
+          1.0
+        ],
+        [
+          413.4,
+          224.4,
+          3.48,
+          1.0
+        ],
+        [
+          1434.0,
+          230.0,
+          2.59,
+          1.0
+        ],
+        [
+          342.8,
+          259.8,
+          3.95,
+          1.0
+        ],
+        [
+          1431.5,
+          274.5,
+          5.17,
+          1.0
+        ],
+        [
+          1482.6,
+          287.0,
+          3.78,
+          1.0
+        ],
+        [
+          1582.3,
+          293.7,
+          5.97,
+          1.0
+        ],
+        [
+          235.1,
+          304.3,
+          4.75,
+          1.0
+        ],
+        [
+          183.1,
+          330.8,
+          6.77,
+          1.0
+        ],
+        [
+          1721.5,
+          401.5,
+          3.91,
+          1.0
+        ],
+        [
+          1503.5,
+          408.5,
+          2.76,
+          1.0
+        ],
+        [
+          98.5,
+          483.4,
+          5.2,
+          1.0
+        ],
+        [
+          1804.5,
+          483.5,
+          2.52,
+          1.0
+        ],
+        [
+          147.7,
+          567.5,
+          3.39,
+          1.0
+        ],
+        [
+          1485.5,
+          593.5,
+          2.76,
+          1.0
+        ],
+        [
+          1731.5,
+          596.5,
+          2.52,
+          1.0
+        ],
+        [
+          847.8,
+          608.0,
+          6.1,
+          1.0
+        ],
+        [
+          1696.0,
+          627.0,
+          4.26,
+          1.0
+        ],
+        [
+          1492.0,
+          633.0,
+          4.26,
+          1.0
+        ],
+        [
+          170.0,
+          642.0,
+          5.08,
+          1.0
+        ],
+        [
+          227.0,
+          659.0,
+          3.04,
+          1.0
+        ],
+        [
+          1414.0,
+          664.0,
+          4.26,
+          1.0
+        ],
+        [
+          812.5,
+          686.5,
+          4.51,
+          1.0
+        ],
+        [
+          752.5,
+          705.5,
+          4.51,
+          1.0
+        ],
+        [
+          1378.0,
+          718.0,
+          4.26,
+          1.0
+        ]
+      ]
+    },
+    {
+      "id": "lake-glow",
+      "file": "rapunzel/lake-glow.webp",
+      "x": 639,
+      "y": 781,
+      "w": 591,
+      "h": 111,
+      "depth": 40,
+      "order": 64,
+      "layers": 1
+    },
+    {
+      "id": "clouds",
+      "file": "rapunzel/clouds.webp",
+      "x": 100,
+      "y": -60,
+      "w": 1576,
+      "h": 297,
+      "depth": -400,
+      "order": 66,
+      "layers": 3
+    },
+    {
+      "id": "lake",
+      "file": "rapunzel/lake.webp",
+      "x": -14,
+      "y": 826,
+      "w": 1948,
+      "h": 270,
+      "depth": 50,
+      "order": 70,
+      "layers": 7,
+      "effect": "water"
+    },
+    {
+      "id": "lantern-l2",
+      "file": "rapunzel/lantern-l2.webp",
+      "x": 437,
+      "y": 287,
+      "w": 292,
+      "h": 340,
+      "depth": -60,
+      "order": 78,
+      "layers": 18
+    },
+    {
+      "id": "lantern-l2-sun",
+      "file": "rapunzel/lantern-l2-sun.webp",
+      "x": 553,
+      "y": 297,
+      "w": 58,
+      "h": 56,
+      "depth": -60,
+      "order": 93,
+      "layers": 17
+    },
+    {
+      "id": "lantern-r2",
+      "file": "rapunzel/lantern-r2.webp",
+      "x": 1191,
+      "y": 293,
+      "w": 292,
+      "h": 340,
+      "depth": -60,
+      "order": 115,
+      "layers": 18
+    },
+    {
+      "id": "lantern-r2-sun",
+      "file": "rapunzel/lantern-r2-sun.webp",
+      "x": 1308,
+      "y": 303,
+      "w": 58,
+      "h": 56,
+      "depth": -60,
+      "order": 130,
+      "layers": 17
+    },
+    {
+      "id": "lantern-r1",
+      "file": "rapunzel/lantern-r1.webp",
+      "x": 1523,
+      "y": 370,
+      "w": 211,
+      "h": 247,
+      "depth": -120,
+      "order": 152,
+      "layers": 18
+    },
+    {
+      "id": "lantern-r1-sun",
+      "file": "rapunzel/lantern-r1-sun.webp",
+      "x": 1608,
+      "y": 375,
+      "w": 41,
+      "h": 40,
+      "depth": -120,
+      "order": 167,
+      "layers": 17
+    },
+    {
+      "id": "jewel-r2",
+      "file": "rapunzel/jewel-r2.webp",
+      "x": 1252,
+      "y": 385,
+      "w": 172,
+      "h": 212,
+      "depth": -55,
+      "order": 184,
+      "layers": 1
+    },
+    {
+      "id": "lantern-l1",
+      "file": "rapunzel/lantern-l1.webp",
+      "x": 186,
+      "y": 370,
+      "w": 211,
+      "h": 247,
+      "depth": -120,
+      "order": 190,
+      "layers": 18
+    },
+    {
+      "id": "lantern-l1-sun",
+      "file": "rapunzel/lantern-l1-sun.webp",
+      "x": 271,
+      "y": 377,
+      "w": 41,
+      "h": 40,
+      "depth": -120,
+      "order": 205,
+      "layers": 17
+    },
+    {
+      "id": "lantern-center-beam",
+      "file": "rapunzel/lantern-center-beam.webp",
+      "x": 829,
+      "y": -9,
+      "w": 257,
+      "h": 581,
+      "depth": -10,
+      "order": 226,
+      "layers": 4
+    },
+    {
+      "id": "lantern-center",
+      "file": "rapunzel/lantern-center.webp",
+      "x": 769,
+      "y": 206,
+      "w": 382,
+      "h": 444,
+      "depth": 0,
+      "order": 231,
+      "layers": 18
+    },
+    {
+      "id": "lantern-center-sun",
+      "file": "rapunzel/lantern-center-sun.webp",
+      "x": 924,
+      "y": 219,
+      "w": 75,
+      "h": 73,
+      "depth": 0,
+      "order": 246,
+      "layers": 17
+    },
+    {
+      "id": "wisp-r",
+      "file": "rapunzel/wisp-r.webp",
+      "x": 1032,
+      "y": 277,
+      "w": 255,
+      "h": 332,
+      "depth": -30,
+      "order": 268,
+      "layers": 1
+    },
+    {
+      "id": "moon",
+      "file": "rapunzel/moon.webp",
+      "x": 23,
+      "y": 31,
+      "w": 392,
+      "h": 767,
+      "depth": -450,
+      "order": 271,
+      "layers": 13
+    },
+    {
+      "id": "jewel-center",
+      "file": "rapunzel/jewel-center.webp",
+      "x": 874,
+      "y": 310,
+      "w": 195,
+      "h": 255,
+      "depth": 5,
+      "order": 284,
+      "layers": 1
+    },
+    {
+      "id": "jewel-l2",
+      "file": "rapunzel/jewel-l2.webp",
+      "x": 488,
+      "y": 389,
+      "w": 198,
+      "h": 223,
+      "depth": -55,
+      "order": 285,
+      "layers": 1
+    },
+    {
+      "id": "jewel-l1",
+      "file": "rapunzel/jewel-l1.webp",
+      "x": 226,
+      "y": 440,
+      "w": 132,
+      "h": 161,
+      "depth": -115,
+      "order": 286,
+      "layers": 1
+    },
+    {
+      "id": "jewel-r1",
+      "file": "rapunzel/jewel-r1.webp",
+      "x": 1561,
+      "y": 440,
+      "w": 136,
+      "h": 165,
+      "depth": -115,
+      "order": 287,
+      "layers": 1
+    },
+    {
+      "id": "wisp-top",
+      "file": "rapunzel/wisp-top.webp",
+      "x": 829,
+      "y": 0,
+      "w": 272,
+      "h": 224,
+      "depth": -30,
+      "order": 288,
+      "layers": 1
+    },
+    {
+      "id": "wisp-l",
+      "file": "rapunzel/wisp-l.webp",
+      "x": 693,
+      "y": 422,
+      "w": 197,
+      "h": 190,
+      "depth": -30,
+      "order": 289,
+      "layers": 1
+    }
+  ],
+  "texts": []
+}

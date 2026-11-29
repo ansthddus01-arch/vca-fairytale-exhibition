@@ -1,0 +1,189 @@
+{
+  "scene": "mermaid-detail",
+  "source": "반클리프 인어공주_02.psd",
+  "width": 1920,
+  "height": 1080,
+  "parts": [
+    {
+      "id": "backdrop",
+      "file": "mermaid-detail/backdrop.webp",
+      "x": -46,
+      "y": -120,
+      "w": 2013,
+      "h": 1256,
+      "depth": -300,
+      "order": 0,
+      "layers": 88
+    },
+    {
+      "id": "shell",
+      "file": "mermaid-detail/shell.webp",
+      "x": 593,
+      "y": 59,
+      "w": 754,
+      "h": 622,
+      "depth": 0,
+      "order": 116,
+      "layers": 40
+    },
+    {
+      "id": "product",
+      "file": "mermaid-detail/product.webp",
+      "x": 829,
+      "y": 314,
+      "w": 283,
+      "h": 273,
+      "depth": 10,
+      "order": 160,
+      "layers": 1
+    },
+    {
+      "id": "dots",
+      "file": "mermaid-detail/dots.webp",
+      "x": 938,
+      "y": 757,
+      "w": 45,
+      "h": 5,
+      "depth": 20,
+      "order": 161,
+      "layers": 3
+    },
+    {
+      "id": "close",
+      "file": "mermaid-detail/close.webp",
+      "x": 1733,
+      "y": 70,
+      "w": 35,
+      "h": 36,
+      "depth": 20,
+      "order": 164,
+      "layers": 2
+    },
+    {
+      "id": "nav-prev",
+      "file": "mermaid-detail/nav-prev.webp",
+      "x": 384,
+      "y": 546,
+      "w": 48,
+      "h": 48,
+      "depth": 20,
+      "order": 168,
+      "layers": 3
+    },
+    {
+      "id": "nav-next",
+      "file": "mermaid-detail/nav-next.webp",
+      "x": 1470,
+      "y": 546,
+      "w": 48,
+      "h": 48,
+      "depth": 20,
+      "order": 172,
+      "layers": 3
+    }
+  ],
+  "texts": [
+    {
+      "id": "text-1",
+      "text": "빈티지 알함브라 이어링",
+      "bbox": [
+        765,
+        820,
+        1155,
+        860
+      ],
+      "path": "빈티지 알함브라 이어링",
+      "font": "MaruBuriot-Regular",
+      "size": 40.0,
+      "color": "#f7e7c3",
+      "tracking": -25,
+      "leading": null,
+      "align": "center"
+    },
+    {
+      "id": "text-2",
+      "text": "18K 옐로우 골드, 오닉스",
+      "bbox": [
+        887,
+        880,
+        1034,
+        897
+      ],
+      "path": "18K 옐로우 골드, 오닉스",
+      "font": "Pretendard-Light",
+      "size": 16.0,
+      "color": "#c8bca1",
+      "tracking": -25,
+      "leading": null,
+      "align": "center"
+    },
+    {
+      "id": "text-3",
+      "text": "빈티지 알함브라 이어링은 오닉스의 깊이감을 드러냅니다.",
+      "bbox": [
+        789,
+        925,
+        1131,
+        940
+      ],
+      "path": "빈티지 알함브라 이어링은 오닉스의 깊이감을 드러냅니다.",
+      "font": "Pretendard-Light",
+      "size": 16.0,
+      "color": "#c8bca1",
+      "tracking": -25,
+      "leading": null,
+      "align": "center"
+    },
+    {
+      "id": "text-4",
+      "text": "오너멘탈 스톤의 영롱한 빛과 18K 옐로우 골드의 눈부신 광채가 우아하게 어우러집니다.",
+      "bbox": [
+        700,
+        949,
+        1219,
+        964
+      ],
+      "path": "오너멘탈 스톤의 영롱한 빛과 18K 옐로우 골드의 눈부신 광채가 우아하게 어우러집니다.",
+      "font": "Pretendard-Light",
+      "size": 16.0,
+      "color": "#c8bca1",
+      "tracking": -25,
+      "leading": null,
+      "align": "center"
+    },
+    {
+      "id": "text-5",
+      "text": "장바구니 추가",
+      "bbox": [
+        812,
+        1021,
+        918,
+        1039
+      ],
+      "path": "장바구니 추가",
+      "font": "Pretendard-Medium",
+      "size": 20.0,
+      "color": "#fdf1ca",
+      "tracking": -25,
+      "leading": null,
+      "align": "center"
+    },
+    {
+      "id": "text-6",
+      "text": "전화 주문",
+      "bbox": [
+        1018,
+        1022,
+        1090,
+        1040
+      ],
+      "path": "전화 주문",
+      "font": "Pretendard-Medium",
+      "size": 20.0,
+      "color": "#02224a",
+      "tracking": -25,
+      "leading": null,
+      "align": "center"
+    }
+  ]
+}

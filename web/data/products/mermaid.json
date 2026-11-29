@@ -1,0 +1,60 @@
+{
+  "note": [
+    "인어공주 상세 — 이어링 5개. 이름·소재 = 공식 사이트(kr) 표기, 사진 = 공식 사진 한 짝",
+    "순서 = 인어공주 씬 조개 순서: 가운데, 왼쪽 앞, 왼쪽 뒤, 오른쪽 뒤, 오른쪽 앞 (components/three/MermaidWorld.tsx 의 SHELLS 번호와 같아야 함)",
+    "설명 최대 2줄: 오닉스는 상세 PSD 문구 그대로, 나머지는 공식 설명을 PSD 길이(한 줄 약 30~45자)로 요약",
+    "오른쪽 뒤(4번째)는 매직 알함브라 파베 (예전 VCARA44600 은 PSD 와 다른 제품이었음)"
+  ],
+  "products": [
+    {
+      "id": "vintage-alhambra-earrings-yg-onyx",
+      "ref": "VCARA44200",
+      "name": "빈티지 알함브라 이어링",
+      "material": "18K 옐로우 골드, 오닉스",
+      "description": ["빈티지 알함브라 이어링은 오닉스의 깊이감을 드러냅니다.", "오너멘탈 스톤의 영롱한 빛과 18K 옐로우 골드의 눈부신 광채가 우아하게 어우러집니다."],
+      "image": "products/mermaid/vintage-alhambra-earrings-yg-onyx.webp",
+      "angle": "products/mermaid/vintage-alhambra-earrings-yg-onyx-angle.webp",
+      "tone": "#1f4fae"
+    },
+    {
+      "id": "vintage-alhambra-earrings-yg-mop",
+      "ref": "VCARA44100",
+      "name": "빈티지 알함브라 이어링",
+      "material": "18K 옐로우 골드, 마더오브펄",
+      "description": ["18K 옐로우 골드와 화이트 마더 오브 펄의 빈티지 알함브라 이어링은", "1968년 오리지널 모티브를 충실히 재현한 행운의 상징입니다."],
+      "image": "products/mermaid/vintage-alhambra-earrings-yg-mop.webp",
+      "angle": "products/mermaid/vintage-alhambra-earrings-yg-mop-angle.webp",
+      "tone": "#2a5bb8"
+    },
+    {
+      "id": "vintage-alhambra-earrings-wg-mop",
+      "ref": "VCARF48600",
+      "name": "빈티지 알함브라 이어링",
+      "material": "18K 화이트 골드, 마더오브펄",
+      "description": ["로듐 도금 18K 화이트 골드와 화이트 마더 오브 펄의 빈티지 알함브라 이어링은", "섬세한 골드 비즈 프레임으로 시대를 초월한 우아함을 드러냅니다."],
+      "image": "products/mermaid/vintage-alhambra-earrings-wg-mop.webp",
+      "angle": "products/mermaid/vintage-alhambra-earrings-wg-mop-angle.webp",
+      "tone": "#2c63c2"
+    },
+    {
+      "id": "magic-alhambra-earrings-wg-diamond",
+      "ref": "VCARN9ZR00",
+      "name": "매직 알함브라 이어링",
+      "material": "18K 화이트 골드, 다이아몬드",
+      "description": ["로듐 도금 18K 화이트 골드와 라운드 다이아몬드의 매직 알함브라 이어링은", "네잎 클로버에서 영감을 받은 행운의 모티브를 찬란하게 담아냅니다."],
+      "image": "products/mermaid/magic-alhambra-earrings-wg-diamond.webp",
+      "angle": "products/mermaid/magic-alhambra-earrings-wg-diamond-angle.webp",
+      "tone": "#3567c4"
+    },
+    {
+      "id": "vintage-alhambra-earrings-yg-diamond",
+      "ref": "VCARA44700",
+      "name": "빈티지 알함브라 이어링",
+      "material": "18K 옐로우 골드, 다이아몬드",
+      "description": ["18K 옐로우 골드와 라운드 다이아몬드의 빈티지 알함브라 이어링은", "섬세한 골드 비즈 프레임으로 행운의 모티브를 우아하게 감쌉니다."],
+      "image": "products/mermaid/vintage-alhambra-earrings-yg-diamond.webp",
+      "angle": "products/mermaid/vintage-alhambra-earrings-yg-diamond-angle.webp",
+      "tone": "#2d58b0"
+    }
+  ]
+}

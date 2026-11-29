@@ -1,0 +1,23 @@
+{
+  "_note": "씬 제품 그림 → 공식 사진 교체 표 (tools/prepare_scene_products.py 가 만듦, 직접 고치지 말 것). 부품 자리·크기는 PSD 그대로",
+  "aladdin": {
+    "perfume-gardenia": "scene-products/aladdin/perfume-gardenia.webp",
+    "perfume-fleur": "scene-products/aladdin/perfume-fleur.webp",
+    "perfume-california": "scene-products/aladdin/perfume-california.webp",
+    "perfume-rose": "scene-products/aladdin/perfume-rose.webp"
+  },
+  "collection": {
+    "panel-watches-product": "scene-products/collection/panel-watches-product.webp",
+    "panel-fragrance-product": "scene-products/collection/panel-fragrance-product.webp",
+    "panel-highjewelry-product": "scene-products/collection/panel-highjewelry-product.webp",
+    "panel-jewelry-product": "scene-products/collection/panel-jewelry-product.webp",
+    "pedestal-clover": "scene-products/collection/pedestal-clover.webp"
+  },
+  "rapunzel": {
+    "jewel-center": "scene-products/rapunzel/jewel-center.webp",
+    "jewel-l1": "scene-products/rapunzel/jewel-l1.webp",
+    "jewel-l2": "scene-products/rapunzel/jewel-l2.webp",
+    "jewel-r1": "scene-products/rapunzel/jewel-r1.webp",
+    "jewel-r2": "scene-products/rapunzel/jewel-r2.webp"
+  }
+}

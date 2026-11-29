@@ -1,0 +1,277 @@
+{
+  "scene": "aladdin-detail",
+  "source": "반클리프 알라딘_02.psd",
+  "width": 1920,
+  "height": 1080,
+  "parts": [
+    {
+      "id": "backdrop",
+      "file": "aladdin-detail/backdrop.webp",
+      "x": -16,
+      "y": -8,
+      "w": 1963,
+      "h": 1097,
+      "depth": -300,
+      "order": 0,
+      "layers": 441
+    },
+    {
+      "id": "carpet",
+      "file": "aladdin-detail/carpet.webp",
+      "x": 254,
+      "y": 52,
+      "w": 1421,
+      "h": 959,
+      "depth": 0,
+      "order": 488,
+      "layers": 46
+    },
+    {
+      "id": "tassel-lt",
+      "file": "aladdin-detail/tassel-lt.webp",
+      "x": 261,
+      "y": 335,
+      "w": 70,
+      "h": 104,
+      "depth": 5,
+      "order": 537,
+      "layers": 10,
+      "pivot": [
+        296,
+        333
+      ]
+    },
+    {
+      "id": "tassel-lb",
+      "file": "aladdin-detail/tassel-lb.webp",
+      "x": 227,
+      "y": 905,
+      "w": 75,
+      "h": 111,
+      "depth": 5,
+      "order": 550,
+      "layers": 10,
+      "pivot": [
+        264,
+        903
+      ]
+    },
+    {
+      "id": "tassel-rt",
+      "file": "aladdin-detail/tassel-rt.webp",
+      "x": 1599,
+      "y": 334,
+      "w": 70,
+      "h": 104,
+      "depth": 5,
+      "order": 563,
+      "layers": 10,
+      "pivot": [
+        1634,
+        332
+      ]
+    },
+    {
+      "id": "tassel-rb",
+      "file": "aladdin-detail/tassel-rb.webp",
+      "x": 1624,
+      "y": 906,
+      "w": 75,
+      "h": 111,
+      "depth": 5,
+      "order": 576,
+      "layers": 10,
+      "pivot": [
+        1661,
+        904
+      ]
+    },
+    {
+      "id": "product",
+      "file": "aladdin-detail/product.webp",
+      "x": 623,
+      "y": 389,
+      "w": 176,
+      "h": 390,
+      "depth": 10,
+      "order": 587,
+      "layers": 1
+    },
+    {
+      "id": "close",
+      "file": "aladdin-detail/close.webp",
+      "x": 1645,
+      "y": 114,
+      "w": 35,
+      "h": 36,
+      "depth": 20,
+      "order": 598,
+      "layers": 2
+    },
+    {
+      "id": "dots-product",
+      "file": "aladdin-detail/dots-product.webp",
+      "x": 694,
+      "y": 809,
+      "w": 35,
+      "h": 5,
+      "depth": 20,
+      "order": 600,
+      "layers": 3
+    },
+    {
+      "id": "dots",
+      "file": "aladdin-detail/dots.webp",
+      "x": 933,
+      "y": 1041,
+      "w": 55,
+      "h": 5,
+      "depth": 20,
+      "order": 603,
+      "layers": 3
+    },
+    {
+      "id": "nav-prev",
+      "file": "aladdin-detail/nav-prev.webp",
+      "x": 139,
+      "y": 523,
+      "w": 20,
+      "h": 35,
+      "depth": 20,
+      "order": 606,
+      "layers": 1
+    },
+    {
+      "id": "nav-next",
+      "file": "aladdin-detail/nav-next.webp",
+      "x": 1762,
+      "y": 523,
+      "w": 20,
+      "h": 35,
+      "depth": 20,
+      "order": 607,
+      "layers": 1
+    }
+  ],
+  "texts": [
+    {
+      "id": "text-1",
+      "text": "장바구니 추가",
+      "bbox": [
+        947,
+        684,
+        1053,
+        702
+      ],
+      "path": "내용/장바구니 추가",
+      "font": "Pretendard-Medium",
+      "size": 20.0,
+      "color": "#113b8f",
+      "tracking": -25,
+      "leading": null,
+      "align": "center"
+    },
+    {
+      "id": "text-2",
+      "text": "전화 주문",
+      "bbox": [
+        1154,
+        683,
+        1226,
+        701
+      ],
+      "path": "내용/전화 주문",
+      "font": "Pretendard-Medium",
+      "size": 20.0,
+      "color": "#fff6c8",
+      "tracking": -25,
+      "leading": null,
+      "align": "center"
+    },
+    {
+      "id": "text-3",
+      "text": "반클리프 아펠이 좋아하는 계절인 봄을 향한 찬사를 담은",
+      "bbox": [
+        924,
+        563,
+        1269,
+        578
+      ],
+      "path": "내용/반클리프 아펠이 좋아하는 계절인 봄을 향한 찬사를 담은 ",
+      "font": "Pretendard-Regular",
+      "size": 16.0,
+      "color": "#133d8e",
+      "tracking": 0,
+      "leading": null,
+      "align": "left"
+    },
+    {
+      "id": "text-4",
+      "text": "가드니아 페탈은 꽃잎처럼 여린 향기와 시트러스 노트가",
+      "bbox": [
+        925,
+        587,
+        1267,
+        602
+      ],
+      "path": "내용/가드니아 페탈은 꽃잎처럼 여린 향기와 시트러스 노트가",
+      "font": "Pretendard-Regular",
+      "size": 16.0,
+      "color": "#133d8e",
+      "tracking": 0,
+      "leading": null,
+      "align": "left"
+    },
+    {
+      "id": "text-5",
+      "text": "감도는 신선한 그린 어코드로 가드니아 꽃을 섬세하게 재해석합니다.",
+      "bbox": [
+        886,
+        611,
+        1305,
+        626
+      ],
+      "path": "내용/ 감도는 신선한 그린 어코드로 가드니아 꽃을 섬세하게 재해석합니다.",
+      "font": "Pretendard-Regular",
+      "size": 16.0,
+      "color": "#133d8e",
+      "tracking": 0,
+      "leading": null,
+      "align": "left"
+    },
+    {
+      "id": "text-6",
+      "text": "가드니아 페탈",
+      "bbox": [
+        998,
+        448,
+        1193,
+        480
+      ],
+      "path": "내용/가드니아 페탈",
+      "font": "MaruBuriot-Bold",
+      "size": 32.0,
+      "color": "#133d8e",
+      "tracking": 0,
+      "leading": null,
+      "align": "left"
+    },
+    {
+      "id": "text-7",
+      "text": "오 드 퍼퓸",
+      "bbox": [
+        1064,
+        509,
+        1127,
+        524
+      ],
+      "path": "내용/오 드 퍼퓸",
+      "font": "Pretendard-ExtraLight",
+      "size": 16.0,
+      "color": "#133d8e",
+      "tracking": 0,
+      "leading": null,
+      "align": "left"
+    }
+  ]
+}

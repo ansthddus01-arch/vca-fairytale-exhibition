@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+/* 추출 이미지(public/assets)는 클래스 스캔에서 제외 (git 저장소가 아니면 .gitignore 가 적용되지 않음) */
+@source not "../public";
+@source not "../scripts";
+
+/* PSD 텍스트 레이어에서 추출한 색 (assets/layout/*.json texts) */
+@theme {
+  --color-navy-deep: #02163a;
+  --color-navy: #02224a;
+  --color-royal: #133d8e;
+  --color-cream: #fdf1ca;
+  --color-ivory: #fff6c8;
+  --color-gold: #f3e193;
+  --color-sand: #c8bca1;
+  --color-champagne: #f7e7c3;
+
+  --font-sans: var(--font-pretendard), system-ui, sans-serif;
+  --font-serif: var(--font-maruburi), serif;
+
+  /* PSD 기준 자간 -25 (= -0.025em) */
+  --tracking-psd: -0.025em;
+}
+
+html {
+  /* Lenis 권장 설정 */
+  height: auto;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+body {
+  background: var(--color-navy-deep);
+  color: var(--color-cream);
+  letter-spacing: var(--tracking-psd);
+  word-break: keep-all;
+}
+
+:focus-visible {
+  outline: 1px solid var(--color-gold);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* 상세 점·제품 넘김 스타일은 components/detail/detail.css (여기 두면 개발 서버가 재시작 전까지 반영 안 함) */
+
+/* 모바일 세로: 가로 회전 안내 (SPEC 1장) */
+.rotate-hint {
+  display: none;
+}
+
+@media (orientation: portrait) and (max-width: 820px) {
+  .rotate-hint {
+    display: flex;
+  }
+}

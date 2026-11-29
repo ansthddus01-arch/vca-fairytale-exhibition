@@ -1,0 +1,118 @@
+{
+  "scene": "gate",
+  "source": "반클리프 마이크로 히어로_02.psd",
+  "width": 1920,
+  "height": 980,
+  "parts": [
+    {
+      "id": "building",
+      "file": "gate/building.webp",
+      "x": -120,
+      "y": -120,
+      "w": 2160,
+      "h": 1100,
+      "depth": 0,
+      "order": 0,
+      "layers": 146
+    },
+    {
+      "id": "pillars",
+      "file": "gate/pillars.webp",
+      "x": 690,
+      "y": 530,
+      "w": 539,
+      "h": 241,
+      "depth": 0,
+      "order": 153,
+      "layers": 16
+    },
+    {
+      "id": "ground",
+      "file": "gate/ground.webp",
+      "x": 0,
+      "y": 770,
+      "w": 1933,
+      "h": 244,
+      "depth": 0,
+      "order": 170,
+      "layers": 9
+    },
+    {
+      "id": "front",
+      "file": "gate/front.webp",
+      "x": -120,
+      "y": 645,
+      "w": 2160,
+      "h": 455,
+      "depth": 0,
+      "order": 180,
+      "layers": 85
+    },
+    {
+      "id": "door-l",
+      "file": "gate/door-l.webp",
+      "x": 537,
+      "y": 308,
+      "w": 141,
+      "h": 576,
+      "depth": 0,
+      "order": 275,
+      "layers": 5,
+      "pivot": [
+        536,
+        596
+      ]
+    },
+    {
+      "id": "door-r",
+      "file": "gate/door-r.webp",
+      "x": 1242,
+      "y": 308,
+      "w": 141,
+      "h": 576,
+      "depth": 0,
+      "order": 281,
+      "layers": 5,
+      "pivot": [
+        1384,
+        596
+      ]
+    }
+  ],
+  "texts": [
+    {
+      "id": "text-1",
+      "text": "반클리프 아펠의\n세계로 초대합니다.",
+      "bbox": [
+        803,
+        512,
+        1131,
+        622
+      ],
+      "path": "반클리프 아펠의 세계로 초대합니다.",
+      "font": "MaruBuriot-Regular",
+      "size": 40.0,
+      "color": "#f5e593",
+      "tracking": 0,
+      "leading": null,
+      "align": "center"
+    },
+    {
+      "id": "text-2",
+      "text": "전시관 입장",
+      "bbox": [
+        920,
+        677,
+        1011,
+        695
+      ],
+      "path": "전시관 입장",
+      "font": "Pretendard-Regular",
+      "size": 20.0,
+      "color": "#f3e193",
+      "tracking": 0,
+      "leading": null,
+      "align": "center"
+    }
+  ]
+}

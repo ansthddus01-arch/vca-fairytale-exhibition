@@ -1,0 +1,40 @@
+{
+  "note": [
+    "신데렐라 상세 — 시계 3개, 서로 다른 라인 (2026-11-29 사용자 요청 \"같은 라인 말고 다른 라인으로\"). 이름·소재 = 공식 사이트(kr) 표기",
+    "순서 = 상세에서 보이는 순서. 첫 번째(피에르 아펠)는 상세 PSD 에 그려진 시계이자 씬에서 시계를 누르면 나오는 제품",
+    "사진: python tools/prepare_products.py cinderella (모든 사진의 다이얼 중심·케이스 크기·스트랩 끝을 피에르 아펠과 같게)",
+    "설명 2줄: 피에르 아펠 = 상세 PSD 문구 그대로. 나머지 = 공식 설명을 PSD 첫 줄 길이(약 35자)에 맞춰 요약"
+  ],
+  "products": [
+    {
+      "id": "pierre-arpels-38-wg",
+      "ref": "VCARO3GJ00",
+      "name": "피에르 아펠 워치, 38mm",
+      "material": "18K 화이트 골드, 다이아몬드",
+      "description": ["1949년 피에르 아펠이 디자인하고 자신의 이름을 따라 명명한 작품으로,", "반클리프 아펠의 우아함을 대표합니다."],
+      "image": "products/cinderella/pierre-arpels-38-wg.webp",
+      "angle": "products/cinderella/pierre-arpels-38-wg-angle.webp",
+      "tone": "#1b3f8f"
+    },
+    {
+      "id": "alhambra-watch-medium-wg",
+      "ref": "VCARF52700",
+      "name": "알함브라 워치, 미디엄 모델",
+      "material": "18K 화이트 골드, 다이아몬드, 마더오브펄",
+      "description": ["1968년에 탄생한 행운의 아이콘, 알함브라 모티브의 케이스에", "화이트 마더오브펄 다이얼과 다이아몬드 베젤을 더했습니다."],
+      "image": "products/cinderella/alhambra-watch-medium-wg.webp",
+      "angle": "products/cinderella/alhambra-watch-medium-wg-angle.webp",
+      "tone": "#22488f"
+    },
+    {
+      "id": "lady-arpels-pont-des-amoureux",
+      "ref": "VCARO8TY00",
+      "name": "레이디 아펠 퐁 데 자모르 워치",
+      "material": "18K 화이트 골드, 다이아몬드, 에나멜",
+      "description": ["달빛이 드리운 파리의 다리 위에서 만나기로 한 두 연인이", "시간의 흐름에 따라 한 걸음씩 다가가 입맞춤을 나눕니다."],
+      "image": "products/cinderella/lady-arpels-pont-des-amoureux.webp",
+      "angle": "products/cinderella/lady-arpels-pont-des-amoureux-angle.webp",
+      "tone": "#2a3f7a"
+    }
+  ]
+}

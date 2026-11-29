@@ -1,0 +1,189 @@
+{
+  "scene": "rapunzel-detail",
+  "source": "반클리프 라푼젤_02.psd",
+  "width": 1920,
+  "height": 1080,
+  "parts": [
+    {
+      "id": "backdrop",
+      "file": "rapunzel-detail/backdrop.webp",
+      "x": 0,
+      "y": 0,
+      "w": 1948,
+      "h": 1169,
+      "depth": -300,
+      "order": 0,
+      "layers": 50
+    },
+    {
+      "id": "lantern",
+      "file": "rapunzel-detail/lantern.webp",
+      "x": 194,
+      "y": 62,
+      "w": 1580,
+      "h": 1008,
+      "depth": 0,
+      "order": 52,
+      "layers": 12
+    },
+    {
+      "id": "product",
+      "file": "rapunzel-detail/product.webp",
+      "x": 485,
+      "y": 270,
+      "w": 330,
+      "h": 432,
+      "depth": 10,
+      "order": 64,
+      "layers": 1
+    },
+    {
+      "id": "close",
+      "file": "rapunzel-detail/close.webp",
+      "x": 1816,
+      "y": 113,
+      "w": 35,
+      "h": 36,
+      "depth": 20,
+      "order": 80,
+      "layers": 2
+    },
+    {
+      "id": "nav-prev",
+      "file": "rapunzel-detail/nav-prev.webp",
+      "x": 69,
+      "y": 523,
+      "w": 20,
+      "h": 35,
+      "depth": 20,
+      "order": 82,
+      "layers": 1
+    },
+    {
+      "id": "nav-next",
+      "file": "rapunzel-detail/nav-next.webp",
+      "x": 1832,
+      "y": 523,
+      "w": 20,
+      "h": 35,
+      "depth": 20,
+      "order": 83,
+      "layers": 1
+    },
+    {
+      "id": "dots",
+      "file": "rapunzel-detail/dots.webp",
+      "x": 933,
+      "y": 1008,
+      "w": 55,
+      "h": 5,
+      "depth": 20,
+      "order": 84,
+      "layers": 3
+    }
+  ],
+  "texts": [
+    {
+      "id": "text-1",
+      "text": "매직 알함브라 펜던트",
+      "bbox": [
+        1248,
+        318,
+        1677,
+        365
+      ],
+      "path": "매직 알함브라 펜던트",
+      "font": "MaruBuriot-Regular",
+      "size": 48.0,
+      "color": "#fdf1ca",
+      "tracking": -25,
+      "leading": null,
+      "align": "center"
+    },
+    {
+      "id": "text-2",
+      "text": "로듐 도금 18K 화이트 골드 소재의 매직 알함브라 펜던트는",
+      "bbox": [
+        1288,
+        450,
+        1635,
+        465
+      ],
+      "path": "그룹 5/로듐 도금 18K 화이트 골드 소재의 매직 알함브라 펜던트는",
+      "font": "Pretendard-ExtraLight",
+      "size": 16.0,
+      "color": "#fdf1ca",
+      "tracking": -25,
+      "leading": null,
+      "align": "center"
+    },
+    {
+      "id": "text-3",
+      "text": "반클리프 아펠을 상징하는 행운의 아이콘을 한층 찬란하게 재해석합니다.",
+      "bbox": [
+        1247,
+        476,
+        1675,
+        491
+      ],
+      "path": "그룹 5/반클리프 아펠을 상징하는 행운의 아이콘을 한층 찬란하게 재해석합니다.",
+      "font": "Pretendard-ExtraLight",
+      "size": 16.0,
+      "color": "#fdf1ca",
+      "tracking": -25,
+      "leading": null,
+      "align": "center"
+    },
+    {
+      "id": "text-4",
+      "text": "장바구니 추가",
+      "bbox": [
+        1315,
+        584,
+        1421,
+        602
+      ],
+      "path": "그룹 4/그룹 2/장바구니 추가",
+      "font": "Pretendard-Medium",
+      "size": 20.0,
+      "color": "#fdf1ca",
+      "tracking": -25,
+      "leading": null,
+      "align": "center"
+    },
+    {
+      "id": "text-5",
+      "text": "전화 주문",
+      "bbox": [
+        1520,
+        585,
+        1592,
+        603
+      ],
+      "path": "그룹 4/그룹 2/그룹 7/전화 주문",
+      "font": "Pretendard-Medium",
+      "size": 20.0,
+      "color": "#02224a",
+      "tracking": -25,
+      "leading": null,
+      "align": "center"
+    },
+    {
+      "id": "text-6",
+      "text": "18K 화이트 골드, 다이아몬드",
+      "bbox": [
+        1375,
+        394,
+        1547,
+        411
+      ],
+      "path": "18K 화이트 골드, 다이아몬드",
+      "font": "Pretendard-ExtraLight",
+      "size": 16.0,
+      "color": "#fdf1ca",
+      "tracking": -25,
+      "leading": null,
+      "align": "center"
+    }
+  ]
+}

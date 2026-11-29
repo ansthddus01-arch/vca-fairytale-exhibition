@@ -1,0 +1,483 @@
+{
+  "scene": "collection",
+  "source": "반클리프 제품 컬렉션.psd",
+  "width": 1920,
+  "height": 1080,
+  "parts": [
+    {
+      "id": "hall",
+      "file": "collection/hall.webp",
+      "x": -30,
+      "y": -26,
+      "w": 1990,
+      "h": 1132,
+      "depth": -150,
+      "order": 0,
+      "layers": 337
+    },
+    {
+      "id": "panel-watches-mask",
+      "file": "collection/panel-watches-mask.webp",
+      "x": 487,
+      "y": 168,
+      "w": 265,
+      "h": 430,
+      "depth": -60,
+      "order": 338,
+      "layers": 1,
+      "mask": 1
+    },
+    {
+      "id": "panel-watches",
+      "file": "collection/panel-watches.webp",
+      "x": 487,
+      "y": 168,
+      "w": 265,
+      "h": 430,
+      "depth": -60,
+      "order": 338,
+      "layers": 1
+    },
+    {
+      "id": "panel-watches-deco",
+      "file": "collection/panel-watches-deco.webp",
+      "x": 0,
+      "y": 0,
+      "w": 1160,
+      "h": 1080,
+      "depth": -60,
+      "order": 339,
+      "layers": 7,
+      "clip": 1
+    },
+    {
+      "id": "panel-watches-title",
+      "file": "collection/panel-watches-title.webp",
+      "x": 505,
+      "y": 239,
+      "w": 148,
+      "h": 101,
+      "depth": -60,
+      "order": 346,
+      "layers": 1,
+      "clip": 1
+    },
+    {
+      "id": "panel-watches-product",
+      "file": "collection/panel-watches-product.webp",
+      "x": 607,
+      "y": 263,
+      "w": 172,
+      "h": 329,
+      "depth": -60,
+      "order": 347,
+      "layers": 1,
+      "clip": 1
+    },
+    {
+      "id": "panel-watches__2",
+      "file": "collection/panel-watches__2.webp",
+      "x": 484,
+      "y": 166,
+      "w": 272,
+      "h": 433,
+      "depth": -60,
+      "order": 348,
+      "layers": 7
+    },
+    {
+      "id": "panel-fragrance-mask",
+      "file": "collection/panel-fragrance-mask.webp",
+      "x": 1194,
+      "y": 169,
+      "w": 275,
+      "h": 430,
+      "depth": -60,
+      "order": 356,
+      "layers": 1,
+      "mask": 2
+    },
+    {
+      "id": "panel-fragrance",
+      "file": "collection/panel-fragrance.webp",
+      "x": 1194,
+      "y": 169,
+      "w": 275,
+      "h": 430,
+      "depth": -60,
+      "order": 356,
+      "layers": 1
+    },
+    {
+      "id": "panel-fragrance-deco",
+      "file": "collection/panel-fragrance-deco.webp",
+      "x": 733,
+      "y": 0,
+      "w": 1187,
+      "h": 1080,
+      "depth": -60,
+      "order": 357,
+      "layers": 10,
+      "clip": 2
+    },
+    {
+      "id": "panel-fragrance-product",
+      "file": "collection/panel-fragrance-product.webp",
+      "x": 1175,
+      "y": 368,
+      "w": 132,
+      "h": 336,
+      "depth": -60,
+      "order": 367,
+      "layers": 1,
+      "clip": 2
+    },
+    {
+      "id": "panel-fragrance-title",
+      "file": "collection/panel-fragrance-title.webp",
+      "x": 1273,
+      "y": 246,
+      "w": 173,
+      "h": 113,
+      "depth": -60,
+      "order": 369,
+      "layers": 1,
+      "clip": 2
+    },
+    {
+      "id": "panel-fragrance__2",
+      "file": "collection/panel-fragrance__2.webp",
+      "x": 1190,
+      "y": 167,
+      "w": 282,
+      "h": 433,
+      "depth": -60,
+      "order": 370,
+      "layers": 7
+    },
+    {
+      "id": "hall__2",
+      "file": "collection/hall__2.webp",
+      "x": 410,
+      "y": 940,
+      "w": 1136,
+      "h": 140,
+      "depth": -150,
+      "order": 377,
+      "layers": 5
+    },
+    {
+      "id": "panel-highjewelry-mask",
+      "file": "collection/panel-highjewelry-mask.webp",
+      "x": 271,
+      "y": 319,
+      "w": 435,
+      "h": 520,
+      "depth": 0,
+      "order": 382,
+      "layers": 1,
+      "mask": 3
+    },
+    {
+      "id": "panel-highjewelry",
+      "file": "collection/panel-highjewelry.webp",
+      "x": 271,
+      "y": 319,
+      "w": 435,
+      "h": 520,
+      "depth": 0,
+      "order": 382,
+      "layers": 1
+    },
+    {
+      "id": "panel-highjewelry-deco",
+      "file": "collection/panel-highjewelry-deco.webp",
+      "x": 0,
+      "y": 0,
+      "w": 1236,
+      "h": 1080,
+      "depth": 0,
+      "order": 383,
+      "layers": 7,
+      "clip": 3
+    },
+    {
+      "id": "panel-highjewelry-product",
+      "file": "collection/panel-highjewelry-product.webp",
+      "x": 374,
+      "y": 613,
+      "w": 300,
+      "h": 206,
+      "depth": 0,
+      "order": 390,
+      "layers": 1,
+      "clip": 3
+    },
+    {
+      "id": "panel-highjewelry-title",
+      "file": "collection/panel-highjewelry-title.webp",
+      "x": 311,
+      "y": 432,
+      "w": 323,
+      "h": 165,
+      "depth": 0,
+      "order": 391,
+      "layers": 1,
+      "clip": 3
+    },
+    {
+      "id": "panel-highjewelry-light",
+      "file": "collection/panel-highjewelry-light.webp",
+      "x": 181,
+      "y": 216,
+      "w": 307,
+      "h": 650,
+      "depth": 0,
+      "order": 392,
+      "layers": 1,
+      "clip": 3
+    },
+    {
+      "id": "panel-highjewelry__2",
+      "file": "collection/panel-highjewelry__2.webp",
+      "x": 253,
+      "y": 300,
+      "w": 456,
+      "h": 750,
+      "depth": 0,
+      "order": 393,
+      "layers": 10
+    },
+    {
+      "id": "panel-jewelry-mask",
+      "file": "collection/panel-jewelry-mask.webp",
+      "x": 1244,
+      "y": 329,
+      "w": 446,
+      "h": 520,
+      "depth": 0,
+      "order": 404,
+      "layers": 1,
+      "mask": 4
+    },
+    {
+      "id": "panel-jewelry",
+      "file": "collection/panel-jewelry.webp",
+      "x": 1244,
+      "y": 329,
+      "w": 446,
+      "h": 520,
+      "depth": 0,
+      "order": 404,
+      "layers": 1
+    },
+    {
+      "id": "panel-jewelry-deco",
+      "file": "collection/panel-jewelry-deco.webp",
+      "x": 842,
+      "y": 0,
+      "w": 1078,
+      "h": 1080,
+      "depth": 0,
+      "order": 405,
+      "layers": 13,
+      "clip": 4
+    },
+    {
+      "id": "panel-jewelry-product",
+      "file": "collection/panel-jewelry-product.webp",
+      "x": 1313,
+      "y": 604,
+      "w": 326,
+      "h": 135,
+      "depth": 0,
+      "order": 418,
+      "layers": 1,
+      "clip": 4
+    },
+    {
+      "id": "panel-jewelry-light",
+      "file": "collection/panel-jewelry-light.webp",
+      "x": 1117,
+      "y": 221,
+      "w": 768,
+      "h": 694,
+      "depth": 0,
+      "order": 420,
+      "layers": 1,
+      "clip": 4
+    },
+    {
+      "id": "panel-jewelry-title",
+      "file": "collection/panel-jewelry-title.webp",
+      "x": 1428,
+      "y": 443,
+      "w": 194,
+      "h": 151,
+      "depth": 0,
+      "order": 421,
+      "layers": 1,
+      "clip": 4
+    },
+    {
+      "id": "panel-jewelry__2",
+      "file": "collection/panel-jewelry__2.webp",
+      "x": 1241,
+      "y": 300,
+      "w": 468,
+      "h": 552,
+      "depth": 0,
+      "order": 422,
+      "layers": 10
+    },
+    {
+      "id": "center-butterfly-br",
+      "file": "collection/center-butterfly-br.webp",
+      "x": 1090,
+      "y": 869,
+      "w": 43,
+      "h": 45,
+      "depth": -150,
+      "order": 432,
+      "layers": 1
+    },
+    {
+      "id": "center-butterfly-tr",
+      "file": "collection/center-butterfly-tr.webp",
+      "x": 1059,
+      "y": 598,
+      "w": 59,
+      "h": 53,
+      "depth": -150,
+      "order": 433,
+      "layers": 1
+    },
+    {
+      "id": "center-butterfly-l",
+      "file": "collection/center-butterfly-l.webp",
+      "x": 845,
+      "y": 774,
+      "w": 33,
+      "h": 31,
+      "depth": -150,
+      "order": 437,
+      "layers": 1
+    },
+    {
+      "id": "pedestal",
+      "file": "collection/pedestal.webp",
+      "x": 953,
+      "y": 829,
+      "w": 48,
+      "h": 48,
+      "depth": -150,
+      "order": 438,
+      "layers": 2
+    },
+    {
+      "id": "pedestal-clover",
+      "file": "collection/pedestal-clover.webp",
+      "x": 891,
+      "y": 698,
+      "w": 177,
+      "h": 167,
+      "depth": -150,
+      "order": 440,
+      "layers": 1
+    },
+    {
+      "id": "center-sparkle",
+      "file": "collection/center-sparkle.webp",
+      "x": 762,
+      "y": 611,
+      "w": 495,
+      "h": 407,
+      "depth": -150,
+      "order": 441,
+      "layers": 1
+    },
+    {
+      "id": "center-swirl-top",
+      "file": "collection/center-swirl-top.webp",
+      "x": 802,
+      "y": 595,
+      "w": 425,
+      "h": 281,
+      "depth": -150,
+      "order": 442,
+      "layers": 2,
+      "pivot": [
+        979,
+        760
+      ]
+    },
+    {
+      "id": "center-swirl-bottom",
+      "file": "collection/center-swirl-bottom.webp",
+      "x": 905,
+      "y": 822,
+      "w": 257,
+      "h": 174,
+      "depth": -150,
+      "order": 444,
+      "layers": 2,
+      "pivot": [
+        979,
+        900
+      ]
+    }
+  ],
+  "texts": [
+    {
+      "id": "text-1",
+      "text": "컬렉션을 선택해 둘러보세요.",
+      "bbox": [
+        875,
+        528,
+        1088,
+        546
+      ],
+      "path": "컬렉션을 선택해 둘러보세요.",
+      "font": "Pretendard-ExtraLight",
+      "size": 20.0,
+      "color": "#fdf1ca",
+      "tracking": -25,
+      "leading": null,
+      "align": "center"
+    },
+    {
+      "id": "text-2",
+      "text": "Van Cleef & Arpels",
+      "bbox": [
+        860,
+        291,
+        1122,
+        324
+      ],
+      "path": "Van Cleef & Arpels",
+      "font": "MaruBuriot-Regular",
+      "size": 32.0,
+      "color": "#fdf1ca",
+      "tracking": -25,
+      "leading": null,
+      "align": "center"
+    },
+    {
+      "id": "text-3",
+      "text": "THE\nCOLLECTIONS",
+      "bbox": [
+        798,
+        380,
+        1165,
+        492
+      ],
+      "path": "THE COLLECTIONS",
+      "font": "MaruBuriot-Bold",
+      "size": 56.0,
+      "color": "#fdf1ca",
+      "tracking": -25,
+      "leading": 72.0,
+      "align": "center"
+    }
+  ]
+}

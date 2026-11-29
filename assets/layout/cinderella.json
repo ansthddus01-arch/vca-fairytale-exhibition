@@ -1,0 +1,182 @@
+{
+  "scene": "cinderella",
+  "source": "반클리프 신데렐라_01.psd",
+  "width": 1920,
+  "height": 1080,
+  "parts": [
+    {
+      "id": "wall",
+      "file": "cinderella/wall.webp",
+      "x": 0,
+      "y": -9,
+      "w": 1920,
+      "h": 1089,
+      "depth": -300,
+      "order": 0,
+      "layers": 5
+    },
+    {
+      "id": "room",
+      "file": "cinderella/room.webp",
+      "x": -39,
+      "y": -47,
+      "w": 1987,
+      "h": 1146,
+      "depth": -50,
+      "order": 5,
+      "layers": 733
+    },
+    {
+      "id": "clover-3",
+      "file": "cinderella/clover-3.webp",
+      "x": 221,
+      "y": 805,
+      "w": 70,
+      "h": 128,
+      "depth": 20,
+      "order": 747,
+      "layers": 2
+    },
+    {
+      "id": "clover-2",
+      "file": "cinderella/clover-2.webp",
+      "x": 229,
+      "y": 823,
+      "w": 54,
+      "h": 78,
+      "depth": 20,
+      "order": 750,
+      "layers": 2
+    },
+    {
+      "id": "clover-1",
+      "file": "cinderella/clover-1.webp",
+      "x": 222,
+      "y": 806,
+      "w": 68,
+      "h": 126,
+      "depth": 20,
+      "order": 753,
+      "layers": 8
+    },
+    {
+      "id": "clover-6",
+      "file": "cinderella/clover-6.webp",
+      "x": 1635,
+      "y": 805,
+      "w": 70,
+      "h": 128,
+      "depth": 20,
+      "order": 763,
+      "layers": 2
+    },
+    {
+      "id": "clover-5",
+      "file": "cinderella/clover-5.webp",
+      "x": 1643,
+      "y": 823,
+      "w": 54,
+      "h": 78,
+      "depth": 20,
+      "order": 766,
+      "layers": 2
+    },
+    {
+      "id": "clover-4",
+      "file": "cinderella/clover-4.webp",
+      "x": 1636,
+      "y": 806,
+      "w": 68,
+      "h": 126,
+      "depth": 20,
+      "order": 769,
+      "layers": 8
+    },
+    {
+      "id": "clock-face",
+      "file": "cinderella/clock-face.webp",
+      "x": 677,
+      "y": 69,
+      "w": 566,
+      "h": 557,
+      "depth": -200,
+      "order": 779,
+      "layers": 69
+    },
+    {
+      "id": "clock-hand-hour",
+      "file": "cinderella/clock-hand-hour.webp",
+      "x": 948,
+      "y": 185,
+      "w": 35,
+      "h": 150,
+      "depth": -195,
+      "order": 849,
+      "layers": 4,
+      "pivot": [
+        960,
+        345
+      ]
+    },
+    {
+      "id": "clock-hand-minute",
+      "file": "cinderella/clock-hand-minute.webp",
+      "x": 881,
+      "y": 167,
+      "w": 84,
+      "h": 174,
+      "depth": -195,
+      "order": 854,
+      "layers": 4,
+      "pivot": [
+        960,
+        345
+      ]
+    },
+    {
+      "id": "clock-face__2",
+      "file": "cinderella/clock-face__2.webp",
+      "x": 732,
+      "y": 121,
+      "w": 456,
+      "h": 451,
+      "depth": -200,
+      "order": 858,
+      "layers": 14
+    },
+    {
+      "id": "clock-sparkles",
+      "file": "cinderella/clock-sparkles.webp",
+      "x": 646,
+      "y": 34,
+      "w": 627,
+      "h": 625,
+      "depth": -190,
+      "order": 861,
+      "layers": 8
+    },
+    {
+      "id": "carriage-r",
+      "file": "cinderella/carriage-r.webp",
+      "x": 1461,
+      "y": 136,
+      "w": 80,
+      "h": 139,
+      "depth": -100,
+      "order": 882,
+      "layers": 23
+    },
+    {
+      "id": "carriage-l",
+      "file": "cinderella/carriage-l.webp",
+      "x": 377,
+      "y": 136,
+      "w": 80,
+      "h": 139,
+      "depth": -100,
+      "order": 906,
+      "layers": 22
+    }
+  ],
+  "texts": []
+}
