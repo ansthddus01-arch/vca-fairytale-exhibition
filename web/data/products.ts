@@ -23,6 +23,8 @@ export type Product = {
   angle?: string;
   /** 같은 제품의 사진 여러 장 (상세에서 제품 아래 작은 점으로 넘김 — 알라딘). 첫 장 = image */
   gallery?: string[];
+  /** 상세 사진 자리 보정 [x, y] (PSD px) — 사진마다 구도가 달라 디자인 자리에 맞출 때 (라푼젤: 사슬 끝이 전등 둥근 선에 닿게) */
+  nudge?: number[];
   /** 공식 레퍼런스 (기록용) */
   ref?: string;
   /** 제품 색 (기록용, 지금 화면에서는 안 씀) */

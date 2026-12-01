@@ -2,7 +2,8 @@
 
 import { Canvas, useFrame } from "@react-three/fiber";
 import { usePathname } from "next/navigation";
-import { Suspense, use } from "react";
+import { Suspense, use, useEffect } from "react";
+import { WORLD_READY } from "@/lib/veil";
 import { loadLayout } from "@/lib/scene-layout";
 import { sceneFromPath, type SceneSlug } from "@/lib/scenes";
 import { CAMERA_Z, FOV } from "@/lib/stage";
@@ -32,6 +33,15 @@ function SceneLayers({ slug }: { slug: SceneSlug }) {
   );
 }
 
+/** 장면 준비 완료 신호 (한 프레임 그린 뒤) */
+function WorldReady({ slug }: { slug: SceneSlug }) {
+  useEffect(() => {
+    const id = requestAnimationFrame(() => requestAnimationFrame(() => window.dispatchEvent(new CustomEvent(WORLD_READY, { detail: slug }))));
+    return () => cancelAnimationFrame(id);
+  }, [slug]);
+  return null;
+}
+
 /**
  * 레이아웃(app/layout.tsx)에 상시 마운트되는 2.5D 월드.
  * 페이지가 바뀌어도 캔버스는 유지되고, 현재 경로의 씬만 교체된다.
@@ -54,7 +64,7 @@ export default function World() {
       >
         <CameraRig />
         <Suspense fallback={null}>
-          {slug === "intro" ? (
+          {slug === "intro" || slug === "collection" ? (
             <JourneyWorld />
           ) : slug === "rapunzel" ? (
             <RapunzelWorld key={slug} />
@@ -69,6 +79,8 @@ export default function World() {
           ) : (
             <SceneLayers key={slug} slug={slug} />
           )}
+          {/* 같은 Suspense 안 → 위 장면 그림이 다 준비된 뒤에 마운트됨 → 전환 베일을 걷는 신호 (lib/veil.ts) */}
+          <WorldReady key={`ready-${slug}`} slug={slug} />
         </Suspense>
       </Canvas>
     </div>

@@ -6,15 +6,17 @@ import { use, useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { easeInOut, easeOut, seg } from "@/lib/math";
 import { assetUrl, loadLayout, type LayoutPart } from "@/lib/scene-layout";
-import { edgeShift } from "@/lib/stage";
-import type { SceneSlug } from "@/lib/scenes";
+import { detailFrame } from "@/lib/stage";
+import { DETAIL_FRAME_SHIFT } from "@/data/detail";
+import type { SceneSlug, Tale } from "@/lib/scenes";
 import { detail } from "@/lib/tale";
 import { createSmokeMaterial } from "./fx/smokeMaterial";
-import LayerPlane, { placeWorld, setGroupOpacity, setGroupTint } from "./LayerPlane";
+import { ScenePlanes } from "./Fill";
+import { placeWorld, setGroupOpacity, setGroupTint } from "./LayerPlane";
 import { PLANE_VERT } from "./shared";
 
-/** DOM(DetailClient)이 직접 그리는 부품: 제품(정면/다른 각도 전환), 점(제품 수만큼 생성) */
-const DOM_PARTS = new Set(["product", "dots", "dots-product"]);
+/** DOM(DetailClient)이 직접 그리는 부품: 제품(정면/다른 각도 전환), 점(제품 수만큼 생성), 닫기 X(화면 모서리 기준 — components/ui/CloseButton) */
+const DOM_PARTS = new Set(["product", "dots", "dots-product", "close"]);
 /** 테마 프레임 (풍등·조개·양탄자·케이스) — 은은하게 부유. case-shine = 신데렐라 유리 반사빛 층 (케이스와 함께 움직임) */
 const FRAMES = new Set(["lantern", "shell", "carpet", "case", "case-shine"]);
 /** 신데렐라: 유리 케이스의 유리 부분 (PSD px) — 반사빛은 이 안의 밝고 흰 픽셀에만 */
@@ -208,9 +210,13 @@ export default function DetailWorld({ slug }: { slug: SceneSlug }) {
   const groupRef = useRef<THREE.Group>(null);
   const introStart = useRef<number | null>(null);
   const wave = useRef({ front: -1, amp: 0 });
-  const frame = { w: layout.width, h: layout.height };
+  const frame = detailFrame(slug, layout.width, layout.height); // 위아래 잘림 비율·배경 덮는 한도 (라푼젤02·인어공주02)
   const aladdin = slug === "aladdin-detail";
-  const parts = layout.parts.filter((p) => !DOM_PARTS.has(p.id.replace(/__\d+$/, "")) && !(aladdin && p.id === "carpet"));
+  // 테마 프레임 세로 이동 (data/detail.ts DETAIL_FRAME_SHIFT — 라푼젤 전등 15px 아래, 2026-12-01)
+  const shift = DETAIL_FRAME_SHIFT[slug.replace(/-detail$/, "") as Tale] ?? 0;
+  const parts = layout.parts
+    .filter((p) => !DOM_PARTS.has(p.id.replace(/__\d+$/, "")) && !(aladdin && p.id === "carpet"))
+    .map((p) => (shift && FRAMES.has(p.id.replace(/__\d+$/, "")) ? { ...p, y: p.y + shift } : p));
   const carpet = aladdin ? layout.parts.find((p) => p.id === "carpet") : undefined;
   const glassCase = slug === "cinderella-detail" ? layout.parts.find((p) => p.id === "case") : undefined;
 
@@ -234,14 +240,11 @@ export default function DetailWorld({ slug }: { slug: SceneSlug }) {
       wave.current.amp = 18 * (1 - seg(e, AL.calm[0], AL.calm[1]));
     }
 
-    // 닫기(X)가 화면 위에서 잘리면 아래로 (DetailClient 의 닫기 클릭 영역과 같은 값, PSD px = 월드 단위)
-    const closePart = layout.parts.find((p) => p.id === "close");
-    const closeDown = closePart ? edgeShift(state.size.width, state.size.height, frame, closePart.y, layout.height).down : 0;
-    for (const o of g.children) {
-      const id = o.name.replace(/__\d+$/, "");
+    // 화면 채우기 묶음(Fill) 안의 배경 부품도 함께 (묶음 자체는 건너뜀)
+    for (const o of g.children.flatMap((c) => (c.userData.fill ? c.children : [c]))) {
+      const id = o.name.replace(/__(\d+|m[LRTB])$/, ""); // __mL 등 = 거울 사본 (Fill.tsx MirrorSet)
       const base = (o.userData.base as THREE.Vector3 | undefined) ?? (o.userData.base = o.position.clone());
       const tassel = TASSELS.find(([tid]) => tid === id);
-      if (id === "close") o.position.set(base.x, base.y - closeDown, base.z);
       if (id === "intro-smoke") {
         // 연기: 먼저 퍼졌다가 오른쪽으로 흩어짐
         const out = easeInOut(seg(e, AL.smokeOut[0], AL.smokeOut[1]));
@@ -273,9 +276,7 @@ export default function DetailWorld({ slug }: { slug: SceneSlug }) {
 
   return (
     <group ref={groupRef} name={layout.scene}>
-      {parts.map((p) => (
-        <LayerPlane key={p.id} part={p} canvasW={layout.width} canvasH={layout.height} />
-      ))}
+      <ScenePlanes slug={slug} parts={parts} canvasW={layout.width} canvasH={layout.height} />
       {carpet && <CarpetPlane part={carpet} canvasW={layout.width} canvasH={layout.height} wave={wave} />}
       {carpet && <SmokePlane part={carpet} canvasW={layout.width} canvasH={layout.height} />}
       {glassCase && <GlassShine part={glassCase} canvasW={layout.width} canvasH={layout.height} />}

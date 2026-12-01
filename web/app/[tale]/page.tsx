@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import AladdinLabels from "@/components/tale/AladdinLabels";
 import TaleScene from "@/components/tale/TaleScene";
+import BackButton from "@/components/ui/BackButton";
 import { isTale, TALE_LABEL, TALES } from "@/lib/scenes";
 
 export function generateStaticParams() {
@@ -34,6 +35,7 @@ async function TaleContent({ params }: Pick<PageProps<"/[tale]">, "params">) {
       <section className="h-screen" aria-label={`${TALE_LABEL[tale]} 씬`} />
       <TaleScene slug={tale} />
       {tale === "aladdin" && <AladdinLabels />}
+      <BackButton href="/collection" label="컬렉션으로" scene={tale} />
     </>
   );
 }

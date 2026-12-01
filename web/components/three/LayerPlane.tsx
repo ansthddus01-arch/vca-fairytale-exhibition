@@ -25,7 +25,51 @@ type Props = {
   canvasH: number;
   /** PSD 높이를 1080 으로 맞추는 배율 (히어로 980 → 1.102). x·y·크기에만 적용, 깊이는 그대로 */
   fit?: number;
+  /**
+   * 디자인 캔버스 가장자리 안쪽 이만큼(PSD px)에서 투명해지게 (Fill.tsx keep — 키운 배경 위에 원래 크기 배경을 겹칠 때 경계를 부드럽게)
+   */
+  feather?: number;
+  /**
+   * feather 할 가장자리: "lr" = 양옆(넓은 화면), "t" = 위(세로로 긴 화면 — 디자인을 아래에 붙이므로 위만 빔),
+   * "cut" = 디자인 양옆 끝에서 칼같이 자름(바깥 2px 만 겹침) — 거울 이어 붙이기(Fill.tsx MirrorSet)와 맞물리게
+   */
+  featherEdges?: "lr" | "t" | "cut" | "cutY";
+  /** 같은 쌓임 순서 안에서 조금 뒤에 그리기 (원래 크기 배경이 키운 배경보다 위) */
+  orderBias?: number;
+  /** 부드럽게 비울 원 [x, y, 반지름] (PSD px) — 키운 배경 속 로고가 빈 곳에 하나 더 보이지 않게 (Fill.tsx) */
+  holes?: [number, number, number][];
 };
+
+/** 거울 이어 붙이기(featherEdges "cut")에서 버리는 디자인 끝 폭 (PSD px). Fill.tsx MirrorSet 의 거울 축도 같은 값 */
+export const CUT_INSET = 3;
+
+/** feather·holes 용 투명도 지도 (alphaMap 은 초록 채널을 씀). feather = 캔버스 가장자리에서 안쪽 px 까지 0 → 1 */
+function featherMap(part: LayoutPart, canvasW: number, canvasH: number, px: number | undefined, edges: "lr" | "t" | "cut" | "cutY", holes: [number, number, number][] = []) {
+  // "cut" 은 가로로, "cutY" 는 세로로 촘촘하게 (1px 단위로 칼같이), 나머지는 128×128
+  const NX = edges === "cut" && !holes.length ? Math.min(4096, Math.ceil(part.w)) : edges === "cutY" ? 2 : 128;
+  const NY = edges === "cut" && !holes.length ? 2 : edges === "cutY" ? Math.min(4096, Math.ceil(part.h)) : 128;
+  const data = new Uint8Array(NX * NY * 4);
+  for (let j = 0; j < NY; j++) {
+    const y = part.y + (1 - (j + 0.5) / NY) * part.h; // 텍스처 줄 0 = 아래
+    for (let i = 0; i < NX; i++) {
+      const x = part.x + ((i + 0.5) / NX) * part.w;
+      // 빈 곳이 생기는 쪽만 섞음 (화면 끝과 딱 맞는 쪽까지 섞으면 키운 배경 속 그림이 비쳐 보였음 — 라푼젤02 전등 윗부분)
+      const d = edges === "t" ? y : edges === "cutY" ? Math.min(y, canvasH - y) : Math.min(x, canvasW - x);
+      // cut: 디자인 끝에서 안쪽 CUT_INSET px 에서 자름 (그림 맨 끝 몇 px 은 잘린 테두리처럼 어두워, 거울로 붙이면 가운데에 선이 생겼음)
+      // (거울 경계는 섞지 않고 칼같이 — 섞으면 경계에 1px 옅은 선이 보였음. 축 칸 하나는 양쪽이 같이 그려 틈이 없게)
+      let k = edges === "cut" || edges === "cutY" ? (d >= CUT_INSET - 1 ? 1 : 0) : px ? Math.min(1, Math.max(0, d / px)) : 1;
+      for (const [hx, hy, r] of holes) k *= Math.min(1, Math.max(0, (Math.hypot(x - hx, y - hy) - r * 0.6) / (r * 0.4)));
+      const a = Math.round(k * 255);
+      data.set([a, a, a, 255], (j * NX + i) * 4);
+    }
+  }
+  const t = new THREE.DataTexture(data, NX, NY, THREE.RGBAFormat);
+  const hard = (edges === "cut" || edges === "cutY") && !holes.length;
+  t.magFilter = hard ? THREE.NearestFilter : THREE.LinearFilter;
+  t.minFilter = hard ? THREE.NearestFilter : THREE.LinearFilter;
+  t.needsUpdate = true;
+  return t;
+}
 
 /** PSD 박스 → 월드 (fit 배율 포함) */
 export function placeWorld(
@@ -64,8 +108,16 @@ function WaterSurface({ texture, part, size }: { texture: THREE.Texture; part: L
  * - 렌더 순서는 PSD 쌓임 순서(part.order), 깊이(z)는 패럴랙스용.
  * - part.effect 가 "water" 면 물결 셰이더, part.stars 가 있으면 별 반짝임을 함께 그린다.
  */
-export default function LayerPlane({ part, canvasW, canvasH, fit = 1 }: Props) {
+export default function LayerPlane({ part, canvasW, canvasH, fit = 1, feather, featherEdges = "lr", orderBias = 0, holes }: Props) {
   const texture = useTexture(assetUrl(part.file), configureTexture);
+  const alphaMap = useMemo(
+    () =>
+      feather || holes?.length || featherEdges === "cut" || featherEdges === "cutY"
+        ? featherMap(part, canvasW, canvasH, feather, featherEdges, holes)
+        : null,
+    [feather, featherEdges, part, canvasW, canvasH, holes],
+  );
+  useEffect(() => () => alphaMap?.dispose(), [alphaMap]);
   const world = useMemo(() => placeWorld(part, part.depth, canvasW, canvasH, fit), [part, canvasW, canvasH, fit]);
   const pivot = useMemo(
     () => (part.pivot ? placeWorld({ x: part.pivot[0], y: part.pivot[1], w: 0, h: 0 }, part.depth, canvasW, canvasH, fit) : world),
@@ -89,15 +141,15 @@ export default function LayerPlane({ part, canvasW, canvasH, fit = 1 }: Props) {
     return { positions, sizes, brights };
   }, [part, canvasW, canvasH, fit, pivot]);
 
-  // 캔버스 전체를 덮는 배경판(하늘 등)만 패럴랙스로 가장자리가 드러나지 않게 3% 여유.
-  // 다른 부품과 맞닿는 레이어는 키우면 어긋나므로 제외
-  const coversAll = part.x <= 2 && part.y <= 2 && part.x + part.w >= canvasW - 2 && part.y + part.h >= canvasH - 2;
-  const bleed = coversAll && part.bleed !== false ? 1.03 : 1;
+  // (예전) 캔버스 전체를 덮는 배경판만 3% 키우던 여유(bleed)는 2026-11-30 끔: 화면 가장자리 여유(lib/stage.ts EDGE)가
+  // 모든 레이어의 패럴랙스 이동을 덮으므로 필요 없고, 남아 있으면 배경만 디자인보다 3% 커 보였음
+  // (사용자 "라푼젤02 왜 확대된 것 같지?" — 등불·글씨 1.035배, 별·바다 1.065배)
+  const bleed = 1;
   const size: [number, number] = [world.w, world.h];
 
   return (
     <group name={part.id} position={[pivot.x, pivot.y, pivot.z]} userData={{ part }}>
-      <mesh position={[world.x - pivot.x, world.y - pivot.y, 0]} scale={bleed} renderOrder={part.order}>
+      <mesh position={[world.x - pivot.x, world.y - pivot.y, 0]} scale={bleed} renderOrder={part.order + orderBias}>
         {part.effect === "water" ? (
           <WaterSurface texture={texture} part={part} size={size} />
         ) : part.mask ? (
@@ -138,11 +190,11 @@ export default function LayerPlane({ part, canvasW, canvasH, fit = 1 }: Props) {
         ) : (
           <>
             <planeGeometry args={size} />
-            <meshBasicMaterial map={texture} transparent depthWrite={false} depthTest={false} toneMapped={false} />
+            <meshBasicMaterial map={texture} alphaMap={alphaMap} transparent depthWrite={false} depthTest={false} toneMapped={false} />
           </>
         )}
       </mesh>
-      {stars && <StarField {...stars} renderOrder={part.order + 0.5} />}
+      {stars && <StarField {...stars} renderOrder={part.order + orderBias + 0.5} />}
     </group>
   );
 }

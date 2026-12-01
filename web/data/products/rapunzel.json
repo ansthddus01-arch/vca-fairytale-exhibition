@@ -2,6 +2,7 @@
   "note": [
     "라푼젤 상세 — 펜던트 5개. 이름·소재 = 공식 사이트(kr) 표기, 사진 = 공식 사진 (python tools/prepare_products.py rapunzel)",
     "순서 = 라푼젤 씬 풍등 순서 (components/three/RapunzelWorld.tsx 의 LANTERNS 번호와 같아야 함)",
+    "nudge = 상세 사진 자리 보정 [x, y] (2026-12-01): 사슬 끝이 전등 안쪽 둥근 선에 닿게. 빈티지 4개는 사진 왼쪽 사슬 끝이 낮아(사진 y 52) 30 올림",
     "설명 최대 2줄, 상세 PSD 문구 길이(한 줄 약 33~38자)에 맞춤. 매직 알함브라는 PSD 문구 그대로, 빈티지 4개는 공식 설명을 2줄로 요약"
   ],
   "products": [
@@ -13,6 +14,7 @@
       "description": ["로듐 도금 18K 화이트 골드 소재의 매직 알함브라 펜던트는", "반클리프 아펠을 상징하는 행운의 아이콘을 한층 찬란하게 재해석합니다."],
       "image": "products/rapunzel/magic-alhambra-pendant.webp",
       "angle": "products/rapunzel/magic-alhambra-pendant-angle.webp",
+      "nudge": [0, -8],
       "tone": "#16305f"
     },
     {
@@ -23,6 +25,7 @@
       "description": ["18K 옐로우 골드와 화이트 마더 오브 펄의 빈티지 알함브라 펜던트는", "1968년 오리지널 모티브를 충실히 재현한 행운의 상징입니다."],
       "image": "products/rapunzel/vintage-alhambra-pendant-yg-mop.webp",
       "angle": "products/rapunzel/vintage-alhambra-pendant-yg-mop-angle.webp",
+      "nudge": [0, -30],
       "tone": "#1c3566"
     },
     {
@@ -33,6 +36,7 @@
       "description": ["18K 로즈 골드와 그레이 마더 오브 펄의 빈티지 알함브라 펜던트는", "섬세한 골드 비즈 프레임으로 시대를 초월한 우아함을 드러냅니다."],
       "image": "products/rapunzel/vintage-alhambra-pendant-rg-mop.webp",
       "angle": "products/rapunzel/vintage-alhambra-pendant-rg-mop-angle.webp",
+      "nudge": [0, -30],
       "tone": "#22325c"
     },
     {
@@ -43,6 +47,7 @@
       "description": ["로듐 도금 18K 화이트 골드와 칼세도니의 빈티지 알함브라 펜던트는", "네잎 클로버에서 영감을 받은 행운의 모티브를 담아냅니다."],
       "image": "products/rapunzel/vintage-alhambra-pendant-wg-chalcedony.webp",
       "angle": "products/rapunzel/vintage-alhambra-pendant-wg-chalcedony-angle.webp",
+      "nudge": [0, -30],
       "tone": "#182d58"
     },
     {
@@ -53,6 +58,7 @@
       "description": ["로듐 도금 18K 화이트 골드와 화이트 마더 오브 펄 소재의", "빈티지 알함브라 펜던트는 시대를 초월한 우아함으로 사랑받습니다."],
       "image": "products/rapunzel/vintage-alhambra-pendant-wg-mop.webp",
       "angle": "products/rapunzel/vintage-alhambra-pendant-wg-mop-angle.webp",
+      "nudge": [0, -30],
       "tone": "#1a2f5c"
     }
   ]

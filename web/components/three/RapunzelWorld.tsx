@@ -5,10 +5,11 @@ import { use, useRef } from "react";
 import * as THREE from "three";
 import { easeIn, easeOut, lerp, seg } from "@/lib/math";
 import { loadLayout, type LayoutPart } from "@/lib/scene-layout";
-import { CAMERA_Z } from "@/lib/stage";
+import { CAMERA_Z, coverScale, stageDrop } from "@/lib/stage";
 import { useExperience } from "@/lib/store";
 import { tale } from "@/lib/tale";
-import LayerPlane, { placeWorld, setGroupOpacity, setGroupTint } from "./LayerPlane";
+import { ScenePlanes } from "./Fill";
+import { placeWorld, setGroupOpacity, setGroupTint } from "./LayerPlane";
 import { baseOf, HitMaterial, partsOf, productHit } from "./shared";
 
 /**
@@ -138,8 +139,11 @@ export default function RapunzelWorld() {
     });
     const beam = partById["lantern-center-beam"];
     if (beam) {
-      // 빛기둥: 폭은 풍등 크기에 맞추고, 위쪽 끝은 디자인처럼 화면 위까지 닿게 (아래 끝만 풍등 기준으로 옮김)
-      const top = beam.y;
+      // 빛기둥: 폭은 풍등 크기에 맞추고, 위쪽 끝은 디자인처럼 화면 위까지 닿게 (아래 끝만 풍등 기준으로 옮김).
+      // 세로로 긴 화면은 디자인 위로도 화면이 이어지므로(stageDrop) 실제 화면 맨 위까지 (2026-12-01 "디자인처럼 위 비어있지 않도록")
+      const sc = coverScale(state.size.width, state.size.height, frame);
+      const viewTop = layout.height / 2 - stageDrop(state.size.width, state.size.height, frame) / sc - state.size.height / sc / 2;
+      const top = Math.min(beam.y, viewTop - 40);
       const bottom = L.cy + (beam.y + beam.h - C.cy) * s;
       const hs = (bottom - top) / beam.h;
       const cx = L.cx + (beam.x + beam.w / 2 - C.cx) * s;
@@ -162,9 +166,7 @@ export default function RapunzelWorld() {
 
   return (
     <group ref={groupRef} name="rapunzel">
-      {layout.parts.map((p) => (
-        <LayerPlane key={p.id} part={p} canvasW={layout.width} canvasH={layout.height} />
-      ))}
+      <ScenePlanes slug="rapunzel" parts={layout.parts} canvasW={layout.width} canvasH={layout.height} />
       {/* 풍등 클릭·호버 영역 */}
       {LANTERNS.map(([lid, , index]) => {
         const b = box(lid);

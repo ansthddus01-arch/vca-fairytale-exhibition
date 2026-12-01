@@ -1,19 +1,27 @@
-"use client";
+﻿"use client";
 
 import { useTexture } from "@react-three/drei";
 import { useFrame, type ThreeEvent } from "@react-three/fiber";
-import { forwardRef, use, useRef } from "react";
+import { forwardRef, use, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { CASTLE_DOOR, CASTLE_DOOR_BOX, CASTLE_SWING, castleClickable, GATE_ARCH, journey, panelsClickable } from "@/lib/journey";
 import { easeIn, easeOut, lerp, seg } from "@/lib/math";
 import { assetUrl, loadLayout, type LayoutPart, type SceneLayout } from "@/lib/scene-layout";
 import { PANEL_TO_TALE } from "@/lib/scenes";
-import { CAMERA_Z, FRAME_1080, FRAME_HERO } from "@/lib/stage";
+import { CAMERA_Z, FRAME_COLL, FRAME_HERO } from "@/lib/stage";
 import GlowPlane from "./GlowPlane";
-import LayerPlane, { placeWorld, setGroupOpacity, setGroupTint } from "./LayerPlane";
+import { ScenePlanes } from "./Fill";
+import { placeWorld, setGroupOpacity, setGroupTint } from "./LayerPlane";
 import { HitMaterial, partsWithChildren as partsOf } from "./shared";
 
 const PANELS = Object.keys(PANEL_TO_TALE);
+// PSD 마스크의 네 모서리 (마스크 이미지 내부 좌표).
+const PANEL_CORNERS: Record<string, readonly (readonly [number, number])[]> = {
+  "panel-watches": [[6, 0], [263, 136], [260, 430], [0, 341]],
+  "panel-fragrance": [[1, 136], [268, 0], [275, 341], [4, 430]],
+  "panel-highjewelry": [[14, 0], [433, 202], [429, 520], [0, 474]],
+  "panel-jewelry": [[1, 202], [431, 0], [446, 474], [5, 520]],
+};
 /** 컬렉션 가운데 받침대 연출 부품 (extract_config collection) */
 const BUTTERFLIES = ["center-butterfly-l", "center-butterfly-tr", "center-butterfly-br"];
 const SWIRLS = ["center-swirl-top", "center-swirl-bottom"];
@@ -33,9 +41,8 @@ function SceneGroup({
 }) {
   return (
     <group ref={groupRef} name={layout.scene} renderOrder={order}>
-      {layout.parts.map((p) => (
-        <LayerPlane key={p.id} part={p} canvasW={layout.width} canvasH={layout.height} />
-      ))}
+      {/* 컬렉션은 홀 배경만 화면 채우기 (FILL), 히어로는 FRAME_HERO cover 라 목록 없음 → 그대로 */}
+      <ScenePlanes slug={layout.scene} parts={layout.parts} canvasW={layout.width} canvasH={layout.height} />
       {children}
     </group>
   );
@@ -106,7 +113,7 @@ export default function JourneyWorld() {
     // 인트로에서만 마우스 패럴랙스 (게이트부터는 DOM 문구와 어긋나지 않게 끈다)
     state.camera.userData.parallax = journey.stage === "intro" ? 1 : 0;
     // 화면 프레임: 히어로_01·02 는 1920×980, 컬렉션은 1920×1080 (화이트 플래시 중에 바뀜)
-    state.camera.userData.frame = journey.coll > 0.02 ? FRAME_1080 : FRAME_HERO;
+    state.camera.userData.frame = journey.coll > 0.02 ? FRAME_COLL : FRAME_HERO; // 컬렉션 = 넓은 화면은 가로 맞춤 (lib/stage.ts FRAME_COLL)
 
     // ── 히어로_01: 성문 펄스 → 클릭/스크롤 시 성문 쪽으로 확대 + 성문이 바깥으로 열림 → 게이트와 겹쳐 전환
     const c = journey.castle;
@@ -154,7 +161,7 @@ export default function JourneyWorld() {
     const interactive = panelsClickable();
     PANELS.forEach((id) => {
       const target = interactive && journey.hovered === id ? 1 : 0;
-      hover.current[id] = lerp(hover.current[id] ?? 0, target, k);
+      hover.current[id] = lerp(hover.current[id] ?? 0, target, 1 - Math.exp(-delta * (target ? 18 : 12)));
     });
     // 패널 호버 (heirest 참고, SPEC 6-3): 틀은 그대로, 안쪽(장식·빛·제품·제목)만 움직인다. 안쪽은 뒷판 마스크로 잘림
     PANELS.forEach((id, i) => {
@@ -236,8 +243,9 @@ export default function JourneyWorld() {
   };
 
   const onOver = (id: string) => (e: ThreeEvent<PointerEvent>) => {
-    if (!panelsClickable() || journey.hovered === id) return;
+    if (!panelsClickable()) return;
     e.stopPropagation();
+    if (journey.hovered === id) return;
     journey.hovered = id;
     document.body.style.cursor = "pointer";
   };
@@ -302,7 +310,7 @@ const DoorShade = forwardRef<THREE.Mesh, { part: LayoutPart; layout: SceneLayout
   );
 });
 
-/** 컬렉션 패널 클릭/호버 영역. 패널 이미지와 같은 박스를 투명 평면으로 겹친다 */
+/** 실제 보드 윤곽을 먼저 판정하고, 그 바깥쪽 여유는 보드 뒤에서 판정한다. */
 function PanelHits({
   layout,
   groupRef,
@@ -317,6 +325,22 @@ function PanelHits({
   onClick: (id: string) => (e: ThreeEvent<MouseEvent>) => void;
 }) {
   const hitsRef = useRef<THREE.Group>(null);
+  const hits = useMemo(() => layout.parts.flatMap((p) => {
+    if (!p.id.endsWith("-mask")) return [];
+    const id = p.id.slice(0, -5);
+    const corners = PANEL_CORNERS[id];
+    if (!corners) return [];
+    return [false, true].map((padded) => {
+      const depth = padded ? p.depth - 160 : p.depth;
+      const center = placeWorld(p, depth, layout.width, layout.height);
+      const shape = new THREE.Shape(corners.map(([x, y]) => {
+        const delta = new THREE.Vector2(x - p.w / 2, p.h / 2 - y);
+        if (padded) delta.set(delta.x + Math.sign(delta.x) * 18, delta.y + Math.sign(delta.y) * 18);
+        return delta.multiplyScalar(center.scale);
+      }));
+      return { id, padded, center, shape };
+    });
+  }), [layout]);
   useFrame(() => {
     if (hitsRef.current && groupRef.current) {
       hitsRef.current.position.copy(groupRef.current.position);
@@ -325,24 +349,19 @@ function PanelHits({
   });
   return (
     <group ref={hitsRef}>
-      {layout.parts
-        .filter((p) => PANELS.includes(p.id))
-        .map((p) => {
-          const w = placeWorld(p, p.depth, layout.width, layout.height);
-          return (
+      {hits.map(({ id, padded, center, shape }) => (
             <mesh
-              key={p.id}
-              position={[w.x, w.y, w.z]}
-              onPointerOver={onOver(p.id)}
-              onPointerMove={onOver(p.id)}
-              onPointerOut={onOut(p.id)}
-              onClick={onClick(p.id)}
+              key={padded ? `${id}-padding` : id}
+              position={[center.x, center.y, center.z]}
+              onPointerOver={onOver(id)}
+              onPointerMove={onOver(id)}
+              onPointerOut={onOut(id)}
+              onClick={onClick(id)}
             >
-              <planeGeometry args={[w.w * 0.92, w.h * 0.92]} />
+              <shapeGeometry args={[shape]} />
               <HitMaterial />
             </mesh>
-          );
-        })}
+      ))}
     </group>
   );
 }

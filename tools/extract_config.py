@@ -121,9 +121,13 @@ CONFIG = {
     ],
     # ───────────────────────── 동화 씬 ─────────────────────────
     "cinderella": [
+        {"id": "back", "paths": ["뒤로가기"], "exclude": True},
         {"id": "clock-hand-minute", "depth": -195, "paths": ["시계/그룹 1"], "pivot": [960, 345]},
         {"id": "clock-hand-hour", "depth": -195, "paths": ["시계/그룹 2"], "pivot": [960, 345]},
-        {"id": "clock-sparkles", "depth": -190, "paths": ["시계/그룹 11"]},
+        # 최상위 삼각형 빛 조각도 시계 테두리의 별과 함께 움직인다.
+        {"id": "clock-sparkles", "depth": -190, "paths": [
+            "시계/그룹 11", "삼각형 1", "삼각형 1 복사", "삼각형 1 복사 2", "삼각형 1 복사 3", "삼각형 1 복사 4",
+        ]},
         {"id": "clock-face", "depth": -200, "paths": ["시계"]},
         {"id": "clover-1", "depth": 20, "paths": ["계단 클로버/그룹 13/그룹 4"]},
         {"id": "clover-2", "depth": 20, "paths": ["계단 클로버/그룹 13/그룹 3"]},
@@ -133,10 +137,11 @@ CONFIG = {
         {"id": "clover-6", "depth": 20, "paths": ["계단 클로버/그룹 14/그룹 5 복사"]},
         {"id": "carriage-l", "depth": -100, "paths": ["호박마차 복사"]},
         {"id": "carriage-r", "depth": -100, "paths": ["호박마차"]},
-        {"id": "wall", "depth": -300, "range": [0, 5]},
+        {"id": "wall", "depth": -50, "range": [0, 5]},  # room과 같은 평면에서 기둥 경계를 맞춘다.
         {"id": "room", "depth": -50, "rest": True},
     ],
     "aladdin": [
+        {"id": "back", "paths": ["뒤로가기"], "exclude": True},
         {"id": "lamp-lid", "depth": 60, "paths": ["램프/램프뚜껑"]},
         {"id": "lamp", "depth": 60, "paths": ["램프"]},
         {"id": "lamp-base", "depth": 60, "paths": ["램프 받침대"]},
@@ -173,7 +178,9 @@ CONFIG = {
         {"id": "smoke", "depth": -150, "paths": ["연기"]},
         {"id": "stars", "depth": -500, "paths": ["별"]},
         {"id": "cloud-tl", "depth": -300, "paths": ["왼쪽 상단  구름"]},
-        {"id": "lantern-big", "depth": 40, "paths": ["큰 전등"], "pivot": [1818, 0]},
+        {"id": "moon", "depth": -600, "paths": ["모양 87"]},
+        # 사슬 연결 고리는 PSD 최상위 레이어라 전등 묶음에 함께 넣는다.
+        {"id": "lantern-big", "depth": 40, "paths": ["큰 전등", "타원 13"], "pivot": [1818, 0]},
         {"id": "lantern-small", "depth": 30, "paths": ["작은 전등"], "pivot": [1697, 0]},
         {"id": "deco-bl", "depth": 100, "paths": ["왼쪽 하단 장식"]},
         {"id": "deco-br", "depth": 100, "paths": ["오른쪽 하단 장식"]},
@@ -265,9 +272,10 @@ CONFIG = {
         {"id": "backdrop", "depth": -300, "rest": True},
     ],
     "aladdin-detail": [
+        {"id": "back", "paths": ["뒤로가기"], "exclude": True},
         {"id": "product", "depth": 10, "names": ["반클리프_가드니아 페탈"]},
         {"id": "btn", "depth": 20, "buttons": True, "exclude": True},  # CTA는 DOM 버튼 (장바구니 추가 / 전화 주문 통일)
-        {"id": "close", "depth": 20, "names": ["선 1042*"]},
+        {"id": "close", "depth": 20, "names": ["선 1042*", "모양 1063*"]},
         # "모양 30" 은 왼쪽 하단 장식 안에도 있어 위치로 한정
         {"id": "nav-prev", "depth": 20, "names": ["모양 30"], "within": [100, 480, 200, 600]},
         {"id": "nav-next", "depth": 20, "names": ["모양 30 복사"], "within": [1720, 480, 1820, 600]},
@@ -278,7 +286,8 @@ CONFIG = {
         {"id": "tassel-rt", "depth": 5, "paths": ["R_상단 테슬"], "pivot": [1634, 332]},
         {"id": "tassel-rb", "depth": 5, "paths": ["R_하단 테슬"], "pivot": [1661, 904]},
         # 2026-11-26 사용자 수정: 양탄자 좌우 말린 끝 안쪽 그림자(모양 199) 추가 → 양탄자와 함께 움직이도록 포함
-        {"id": "carpet", "depth": 0, "paths": ["카페트"], "names": ["모양 199", "모양 199 복사"]},
+        # 모양 196·197도 배경 배율이 달라질 때 따로 드러나지 않도록 카페트에 포함한다.
+        {"id": "carpet", "depth": 0, "paths": ["카페트", "모양 196", "모양 196 복사", "모양 197"], "names": ["모양 199", "모양 199 복사"]},
         {"id": "backdrop", "depth": -300, "rest": True},
     ],
     "mermaid-detail": [
@@ -293,13 +302,17 @@ CONFIG = {
         {"id": "backdrop", "depth": -300, "rest": True},
     ],
     "rapunzel-detail": [
+        # 2026-11-30 사용자가 PSD 에 넣은 뒤로가기 그룹 — 웹은 DOM 버튼(BackButton)이라 제외 (배경에 합쳐지지 않게 맨 앞에서 차지)
+        {"id": "back", "depth": 20, "paths": ["뒤로가기"], "exclude": True},
         {"id": "product", "depth": 10, "names": ["반클리프_네크리스5"]},
         {"id": "btn", "depth": 20, "buttons": True, "exclude": True},  # CTA는 DOM 버튼 (장바구니 추가 / 전화 주문 통일)
-        {"id": "close", "depth": 20, "names": ["선 1042*"]},
+        # 닫기 X = 선 + 클로버 점 4개(모양 1063*) — 점이 빠지면 뒷배경에 남아 예전 자리에 X 가 하나 더 보임 (웹 X 는 DOM CloseButton)
+        {"id": "close", "depth": 20, "names": ["선 1042*", "모양 1063*"], "within": [1780, 80, 1890, 180]},
         {"id": "nav-prev", "depth": 20, "names": ["모양 30"], "within": [30, 480, 130, 600]},
         {"id": "nav-next", "depth": 20, "names": ["모양 30 복사"], "within": [1790, 480, 1890, 600]},
         {"id": "dots", "depth": 20, "names": ["타원 1045*"]},
-        {"id": "lantern", "depth": 0, "paths": ["그룹 1"]},
+        # 전등 = "그룹 6" (2026-12-01 확인: 예전 "그룹 1" 은 반짝이 별 그룹이라 전등이 뒷배경에 합쳐져 있었음 → 전등만 옮기기·화면 채우기 불가)
+        {"id": "lantern", "depth": 0, "paths": ["그룹 6"]},
         {"id": "backdrop", "depth": -300, "rest": True},
     ],
 }

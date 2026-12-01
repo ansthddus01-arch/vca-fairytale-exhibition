@@ -32,6 +32,7 @@ export function isTale(v: string): v is Tale {
 /** 현재 경로에서 3D 월드가 그릴 씬 */
 export function sceneFromPath(pathname: string): SceneSlug {
   const [first, second] = pathname.split("/").filter(Boolean);
+  if (first === "collection") return "collection";
   if (first && isTale(first)) return second === "detail" ? `${first}-detail` : first;
   return "intro";
 }

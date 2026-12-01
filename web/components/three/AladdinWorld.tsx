@@ -6,10 +6,11 @@ import { use, useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { easeIn, easeInOut, easeOut, lerp, seg } from "@/lib/math";
 import { assetUrl, loadLayout, type LayoutPart } from "@/lib/scene-layout";
-import { CAMERA_Z } from "@/lib/stage";
+import { CAMERA_Z, PARALLAX, PARALLAX_Y, STAGE_H } from "@/lib/stage";
 import { useExperience } from "@/lib/store";
 import { aladdinLabels, tale } from "@/lib/tale";
 import { createSmokeMaterial } from "./fx/smokeMaterial";
+import { ScenePlanes } from "./Fill";
 import LayerPlane, { placeWorld, setGroupOpacity, setGroupTint } from "./LayerPlane";
 import { baseOf, HitMaterial, PLANE_VERT, partsOf, productHit } from "./shared";
 
@@ -18,7 +19,8 @@ import { baseOf, HitMaterial, PLANE_VERT, partsOf, productHit } from "./shared";
  *  ① 처음: 향수 4개 숨김. 램프가 위아래로 살랑 흔들리며 클릭 유도 (호버 시 살짝 밝게)
  *  ② 램프 클릭: 뚜껑 들썩 → 주둥이에서 파란 리본 연기(smoke)가 뻗어 나감 → 오른쪽 제품 자리에 자욱한 연기(코드로 만든 연기,
  *     2026-11-27 사용자 결정 — PSD 에 자욱한 연기 그림 없음) → 연기가 걷히며 향수 등장
- *  ③ 향수 호버: 향수가 사라지고 뒤 하이라이트(가드니아 뒤 빛 그림을 다른 향수에도 같은 비율로) 위에 이름 + "오 드 퍼퓸" (AladdinLabels, 글씨는 투명도만)
+ *  ③ 향수 호버 (2026-11-30 사용자 "인어공주01 호버 연기처럼"): 호버한 향수 뒤에서 금빛 연기(인어공주 fog 그림)가
+ *     스멀스멀 올라오며 나타나고, 향수는 살짝 떠오르며 밝아짐. 마우스를 떼면 연기가 위로 흩어짐. (예전: 향수가 사라지고 이름 글씨 — 삭제)
  *  ④ 향수 클릭: 그 향수로 확대 → 상세 (TaleScene)
  *  ⑤ 루프: 전등 2개 진자 + 불빛 깜빡임, 별·금빛 가루 반짝임, 왼쪽 위 구름 흐름
  * 상세에서 돌아오면 향수가 나타난 상태 그대로 (tale.lampOpened)
@@ -48,6 +50,28 @@ const T = {
 const HINT = { x: 600, y: 735, delay: 1.0 };
 /** 전시대 바위 윗면 불빛 (extract_config "light-display-N", 바위 윗면 모양으로 스텐실) — 연기와 함께 등장 */
 const LIGHTS = ["light-display-1", "light-display-2", "light-display-3", "light-display-6"];
+/**
+ * 향수 호버 연기: 인어공주 조개 뒤 연기 그림(mermaid/fog.webp, 1075×802)을 향수 뒤에.
+ * 폭 = 향수병 높이 × w, 가운데 = 병 가운데에서 아래로 병 높이 × dy. order = 모든 향수보다 뒤 (향수끼리 겹쳐도 연기가 병을 덮지 않게),
+ * 그리는 순서는 아래 PERFUME_DISPLAY (그 향수 전시대 전체 뒤).
+ * 2026-11-30 사용자 "받침대랑 떨어지게 말고 최대한 그 아래에서 위로 올라오는 것처럼 겹쳐서 빈 공간 없게":
+ *   예전(dy 0.1, w 1.35)은 연기가 병 가운데쯤에 떠 받침대와 사이가 비었음 → 가운데를 병 바닥 가까이(0.4), 조금 넓게(1.6)
+ */
+const HOVER_FOG = { file: "mermaid/fog.webp", ratio: 802 / 1075, w: 1.6, dy: 0.4 };
+const MOUSE_SWAY = 0.5;
+const SKY_ANCHORS = new Set(["lantern-big", "lantern-small", "moon", "stars", "cloud-tl"]);
+/**
+ * 향수가 놓인 전시대 번호 — 연기는 그 전시대(바위 display-N·불빛·원판 전부)의 **가장 뒤 부품보다 뒤**에 그림.
+ * 2026-11-30 사용자: "받침대 가리지 않게 뒤로" → 원판 뒤로 했더니 바위 받침대 위로는 보였음 ("받침대 있는 부분은 연기가 안 보이도록")
+ */
+const PERFUME_DISPLAY: Record<string, number> = {
+  "perfume-gardenia": 1,
+  "perfume-fleur": 2,
+  "perfume-california": 6,
+  "perfume-rose": 3,
+};
+/** 원래 PSD 상자 (공식 사진 교체로 넓힌 pad 를 뺌) */
+const inner = (p: LayoutPart): LayoutPart => (p.pad ? { ...p, x: p.x + p.pad, y: p.y + p.pad, w: p.w - 2 * p.pad, h: p.h - 2 * p.pad } : p);
 /** 자욱한 연기 자리 (PSD px): 오른쪽 향수·전시대 영역 */
 const FOG = { cx: 1430, cy: 560, w: 1250, h: 900, depth: -10, order: 460 };
 
@@ -69,6 +93,7 @@ const hit = {
 /* ── 리본 연기: 램프 주둥이(왼쪽 아래)에서 오른쪽 위로 뻗어 나가게 드러남 ── */
 const revealFrag = /* glsl */ `
   uniform sampler2D map; uniform float uReveal; uniform float uOpacity; uniform float uTint; uniform float uTime;
+  uniform float uTopUv; uniform float uFade; // 세로로 긴 화면: 디자인 맨 위(uTopUv)에서 아래 uFade 만큼 부드럽게 사라짐 (0 = 끔)
   varying vec2 vUv;
   void main() {
     vec4 c = texture2D(map, vUv);
@@ -76,6 +101,7 @@ const revealFrag = /* glsl */ `
     float d = vUv.x * 0.85 + vUv.y * 0.15;
     float edge = uReveal * 1.2;
     float a = 1.0 - smoothstep(edge - 0.18, edge, d);
+    if (uFade > 0.0) a *= 1.0 - smoothstep(uTopUv - uFade, uTopUv, vUv.y);
     gl_FragColor = vec4(c.rgb * uTint, c.a * a * uOpacity);
     #include <colorspace_fragment>
   }
@@ -94,17 +120,29 @@ function RevealSmoke({ part, canvasW, canvasH, reveal }: { part: LayoutPart; can
       new THREE.ShaderMaterial({
         vertexShader: PLANE_VERT,
         fragmentShader: revealFrag,
-        uniforms: { map: { value: tex }, uReveal: { value: 0 }, uOpacity: { value: 1 }, uTint: { value: 1 }, uTime: { value: 0 } },
+        uniforms: {
+          map: { value: tex },
+          uReveal: { value: 0 },
+          uOpacity: { value: 1 },
+          uTint: { value: 1 },
+          uTime: { value: 0 },
+          uTopUv: { value: 1 + part.y / part.h }, // 디자인 맨 위(y=0)의 텍스처 v (그림 위끝이 y −8 이라 1 보다 조금 작음)
+          uFade: { value: 0 },
+        },
         transparent: true,
         depthWrite: false,
         depthTest: false,
       }),
-    [tex],
+    [tex, part.y, part.h],
   );
   const ref = useRef<THREE.ShaderMaterial>(null);
   useEffect(() => () => mat.dispose(), [mat]);
-  useFrame(() => {
-    if (ref.current) ref.current.uniforms.uReveal.value = reveal.current;
+  useFrame((state) => {
+    if (!ref.current) return;
+    ref.current.uniforms.uReveal.value = reveal.current;
+    // 세로로 긴 화면은 디자인 위로도 하늘이 보여 리본 연기 위끝이 가로로 잘려 보였음 (2026-12-01 사용자 캡처) → 위 160px 부드럽게
+    const tall = state.size.width / state.size.height < canvasW / canvasH;
+    ref.current.uniforms.uFade.value = tall ? 160 / part.h : 0;
   });
   return (
     <group name={part.id} position={[w.x, w.y, w.z]}>
@@ -141,38 +179,40 @@ export default function AladdinWorld() {
   const lampT = useRef<number | null>(null); // 램프 클릭 연출 시작 시각
   const ribbon = useRef(0); // 리본 연기 드러남 0~1
   const hover = useRef<Record<string, number>>({});
-  const frame = { w: layout.width, h: layout.height };
+  const fogRise = useRef<Record<string, number>>({}); // 향수별 연기 피어오름 0~1
+  const frame = { w: layout.width, h: layout.height, fit: "coverWide", keepW: 1820, pad: 16, bottomInset: 44 } as const;
   const tmp = useMemo(() => ({ a: new THREE.Vector3(), b: new THREE.Vector3() }), []);
 
   const byId: Record<string, LayoutPart> = Object.fromEntries(layout.parts.map((p) => [p.id, p]));
-  /** 하이라이트: 가드니아 뒤 빛 그림을 다른 향수에도 같은 비율·위치로 (호버 시 나타남) */
-  const glows = useMemo(() => {
+  // 리사이즈가 재질을 갱신해도 애니메이션 중인 위치를 기준점으로 다시 읽지 않는다.
+  const skyAnchors = useMemo(() => new Map(
+    layout.parts.filter((part) => SKY_ANCHORS.has(part.id)).map((part) => {
+      const [x, y] = part.pivot ?? [part.x + part.w / 2, part.y + part.h / 2];
+      const anchor = placeWorld({ x, y, w: 0, h: 0 }, part.depth, layout.width, layout.height);
+      return [part.id, anchor] as const;
+    }),
+  ), [layout]);
+  /** 향수마다 뒤 연기 부품 `fog-<향수>` (평소 숨김) */
+  const fogs = useMemo(() => {
     const byId: Record<string, LayoutPart> = Object.fromEntries(layout.parts.map((p) => [p.id, p]));
-    const glowSrc = byId["perfume-gardenia-glow"];
-    const gardenia = byId["perfume-gardenia"];
-    if (!glowSrc || !gardenia) return [] as LayoutPart[];
-    const kx = glowSrc.w / gardenia.w, ky = glowSrc.h / gardenia.h;
-    const dx = (glowSrc.x + glowSrc.w / 2 - (gardenia.x + gardenia.w / 2)) / gardenia.w;
-    const dy = (glowSrc.y + glowSrc.h / 2 - (gardenia.y + gardenia.h / 2)) / gardenia.h;
-    // 향수마다 [하이라이트, 하이라이트 속(core)]. core 는 호버 때만 같은 빛을 한 겹 더 (빛 그림이 옅어 향수가 사라지면
-    // 글씨가 잘 안 읽혔음 — PSD 에선 밝은 향수병이 앞에 있어 환해 보였던 것). 가드니아는 하이라이트가 PSD 에 있으므로 core 만
     return PERFUMES.flatMap(([id]) => {
-      const p = byId[id];
-      const w = p.w * kx, h = p.h * ky;
-      const cx = p.x + p.w / 2 + dx * p.w, cy = p.y + p.h / 2 + dy * p.h;
-      const glow = { ...glowSrc, id: `glow-${id}`, x: cx - w / 2, y: cy - h / 2, w, h, depth: p.depth - 5, order: p.order - 0.5 };
-      const core = { ...glow, id: `core-${id}`, x: cx - w * 0.4, y: cy - h * 0.4, w: w * 0.8, h: h * 0.8, order: p.order - 0.4 };
-      return id === "perfume-gardenia" ? [core] : [glow, core];
+      if (!byId[id]) return [];
+      const p = inner(byId[id]);
+      const w = p.h * HOVER_FOG.w, h = w * HOVER_FOG.ratio;
+      const cx = p.x + p.w / 2, cy = p.y + p.h / 2 + p.h * HOVER_FOG.dy;
+      const n = PERFUME_DISPLAY[id];
+      const stand = layout.parts.filter((q) => q.id.startsWith(`display-${n}`) || q.id.startsWith(`light-display-${n}`));
+      const order = stand.length ? Math.min(...stand.map((q) => q.order)) - 0.5 : p.order - 0.5;
+      return [{ ...p, id: `fog-${id}`, file: HOVER_FOG.file, x: cx - w / 2, y: cy - h / 2, w, h, depth: p.depth - 5, order, pad: undefined, layers: 1 }];
     });
   }, [layout]);
-  const glowOf = (pid: string) => (pid === "perfume-gardenia" ? "perfume-gardenia-glow" : `glow-${pid}`);
 
   const smokePart = byId.smoke;
   const parts = layout.parts.filter((p) => p.id !== "smoke");
 
-  const box = (id: string) => {
-    const p = byId[id] ?? glows.find((g) => g.id === id);
-    return p ? placeWorld(p, p.depth, layout.width, layout.height) : null;
+  const box = (id: string, useInner = false) => {
+    const p = byId[id];
+    return p ? placeWorld(useInner ? inner(p) : p, p.depth, layout.width, layout.height) : null;
   };
 
   useFrame((state, delta) => {
@@ -189,7 +229,8 @@ export default function AladdinWorld() {
     }
     const k = 1 - Math.exp(-delta * 6);
     state.camera.userData.frame = frame;
-    state.camera.userData.parallax = tale.entering ? 0 : 1;
+    // 오른쪽 전등이 화면 밖으로 나가지 않도록 마우스 이동 폭을 줄인다.
+    state.camera.userData.parallax = tale.entering ? 0 : MOUSE_SWAY;
 
     // ② 램프 클릭 연출 진행도
     if (tale.lampClicked && lampT.current === null) lampT.current = t;
@@ -253,48 +294,64 @@ export default function AladdinWorld() {
       fog.position.set(b.x - (1 - fogIn) * 60 + fogOut * 40, b.y + fogOut * 30, b.z); // 왼쪽(램프 쪽)에서 밀려와 위로 걷힘
     }
 
-    // ③ 향수: 나타남 + 호버 시 사라지고 하이라이트·정보
+    // ③ 향수: 나타남 + 호버 시 살짝 떠오르며 밝아지고, 뒤에서 금빛 연기가 피어오름 (인어공주 조개 연기와 같은 템포:
+    //    나타날 땐 아래 60px(× 크기)에서 스멀스멀 약 2~2.5초, 떼면 계속 위로 올라가며 약 0.6초에 흩어짐)
+    for (const o of partsOf(g, "perfume-gardenia-glow")) setGroupOpacity(o, easeOut(seg(reveal, 0, 0.64))); // 디자인의 가드니아 뒤 빛 (늘 보임)
     PERFUMES.forEach(([pid], i) => {
       const target = opened && !tale.entering && tale.hovered === pid ? 1 : 0;
-      const h = (hover.current[pid] = lerp(hover.current[pid] ?? 0, target, 1 - Math.exp(-delta * 5)));
+      const h = (hover.current[pid] = lerp(hover.current[pid] ?? 0, target, k));
       const appear = seg(reveal, i * 0.12, 0.64 + i * 0.12); // 하나씩 차례로
       const float = Math.sin(t * 0.8 + i * 1.7) * 2 * appear; // 아주 잔잔한 부유
       for (const o of partsOf(g, pid)) {
         const b = baseOf(o);
-        o.position.set(b.x, b.y + float + (1 - appear) * -20, b.z);
-        setGroupOpacity(o, appear * (1 - h)); // 호버 시 향수가 사라짐
+        // 나타날 때 아래에서 올라오지 않고 제자리에서 투명도만 (2026-12-01 "제품 위치랑 받침대 위치랑 안 맞아" — 올라오는 도중엔 받침대보다 낮아 보였음)
+        o.position.set(b.x, b.y + float + h * 4, b.z);
+        setGroupOpacity(o, appear);
+        setGroupTint(o, 1 + h * 0.08);
       }
-      const gid = glowOf(pid);
-      const base = pid === "perfume-gardenia" ? 1 : 0; // 가드니아 빛은 디자인대로 늘 보임
-      for (const o of partsOf(g, gid)) {
-        setGroupOpacity(o, appear * Math.max(base, h));
-        setGroupTint(o, 1 + h * 0.15);
-      }
-      for (const o of partsOf(g, `core-${pid}`)) setGroupOpacity(o, appear * h); // 호버 때 하이라이트를 진하게
-      // 정보 글씨 자리 = 하이라이트 중심 (화면 좌표). 크기 = PSD px 당 화면 px × (이 하이라이트 폭 / 가드니아 하이라이트 폭)
-      // — 작은 향수는 하이라이트도 작아 글씨가 빛 밖(남색 하늘)으로 넘쳐 안 보였음 → 하이라이트에 맞춰 줄임
-      const gb = box(gid);
-      const gp = byId[gid] ?? glows.find((q) => q.id === gid);
-      const gw = byId["perfume-gardenia-glow"]?.w ?? 367;
-      if (gb && gp) {
-        const c = toScreen(gb.x, gb.y, gb.z);
-        const r = toScreen(gb.x + 100 * gb.scale, gb.y, gb.z);
-        aladdinLabels[pid] = { x: c.x, y: c.y, s: ((r.x - c.x) / 100) * (gp.w / gw), o: h * appear };
+      const rise = (fogRise.current[pid] = lerp(fogRise.current[pid] ?? 0, target, 1 - Math.exp(-delta * (target ? 1.9 : 6))));
+      const f = easeInOut(rise);
+      const s = (byId[pid] ? inner(byId[pid]).h : 383) / 383; // 가드니아 높이 기준 크기 비율
+      for (const o of partsOf(g, `fog-${pid}`)) {
+        const b = baseOf(o);
+        const lift = (target ? -1 : 1) * (1 - f) * 60 * s; // 월드 y: 음수 = 아래
+        o.position.set(b.x + Math.sin(t * 0.27 + i) * 3 * s * f, b.y + lift + float + Math.sin(t * 0.4 + i) * 2 * s * f, b.z);
+        o.scale.set(1, 0.9 + 0.1 * f, 1); // 피어오르며 세로로 살짝 늘어남
+        setGroupOpacity(o, (target ? lerp(0.2, 1, f) : f) * appear);
       }
     });
+
+    // 넓은 화면에서도 하늘 장식의 PSD 상단 기준 위치를 유지한다.
+    const camera = state.camera as THREE.PerspectiveCamera;
+    const visibleHeight = STAGE_H / camera.zoom;
+    const drop = (camera.userData.drop as number | undefined) ?? 0;
+    const topCrop = Math.max(0, (layout.height - visibleHeight) / 2 - drop * visibleHeight / state.size.height);
 
     // ⑤ 루프
     for (const [id, amp, sp, ph] of [["lantern-big", 0.035, 0.9, 0], ["lantern-small", 0.045, 1.1, 1.3]] as const) {
       for (const o of partsOf(g, id)) {
+        const b = skyAnchors.get(o.name);
+        if (!b) continue;
+        o.position.y = b.y - Math.max(0, topCrop - 9) * (CAMERA_Z - b.z) / CAMERA_Z;
         o.rotation.z = Math.sin(t * sp + ph) * amp; // 진자 (피벗 = 위쪽 고리)
         setGroupTint(o, 0.95 + 0.07 * (0.5 + 0.5 * Math.sin(t * 3.1 + ph * 2) * Math.sin(t * 1.7 + ph)));
       }
     }
-    for (const o of partsOf(g, "stars")) setGroupTint(o, 0.85 + 0.2 * (0.5 + 0.5 * Math.sin(t * 1.3)));
+    for (const id of ["moon", "stars"]) {
+      for (const o of partsOf(g, id)) {
+        const b = skyAnchors.get(o.name);
+        if (!b) continue;
+        o.position.y = b.y - topCrop * (CAMERA_Z - b.z) / CAMERA_Z;
+        if (id === "stars") setGroupTint(o, 0.85 + 0.2 * (0.5 + 0.5 * Math.sin(t * 1.3)));
+      }
+    }
     for (const o of partsOf(g, "ribbon")) setGroupOpacity(o, 0.7 + 0.3 * (0.5 + 0.5 * Math.sin(t * 0.9 + 1)));
     for (const o of partsOf(g, "cloud-tl")) {
-      const b = baseOf(o);
-      o.position.set(b.x + Math.sin(t * 0.12) * 10, b.y, b.z);
+      const b = skyAnchors.get(o.name);
+      if (!b) continue;
+      const mouseTravel = PARALLAX * PARALLAX_Y * MOUSE_SWAY;
+      const cropOffset = topCrop * (CAMERA_Z - b.z) / CAMERA_Z;
+      o.position.set(b.x + Math.sin(t * 0.12) * 10, b.y - cropOffset + mouseTravel, b.z);
     }
 
     // ④ 클릭한 향수로 확대
@@ -314,10 +371,8 @@ export default function AladdinWorld() {
 
   return (
     <group ref={groupRef} name="aladdin">
-      {parts.map((p) => (
-        <LayerPlane key={p.id} part={p} canvasW={layout.width} canvasH={layout.height} />
-      ))}
-      {glows.map((p) => (
+      <ScenePlanes slug="aladdin" parts={parts} canvasW={layout.width} canvasH={layout.height} />
+      {fogs.map((p) => (
         <LayerPlane key={p.id} part={p} canvasW={layout.width} canvasH={layout.height} />
       ))}
       {smokePart && <RevealSmoke part={smokePart} canvasW={layout.width} canvasH={layout.height} reveal={ribbon} />}
@@ -331,7 +386,7 @@ export default function AladdinWorld() {
       )}
       {/* 향수 클릭·호버 영역 */}
       {PERFUMES.map(([pid, index]) => {
-        const b = box(pid);
+        const b = box(pid, true);
         if (!b) return null;
         return (
           <mesh key={pid} position={[b.x, b.y, b.z + 1]} onPointerOver={hit.over(pid)} onPointerMove={hit.over(pid)} onPointerOut={hit.out(pid)} onClick={hit.click(pid, index)}>

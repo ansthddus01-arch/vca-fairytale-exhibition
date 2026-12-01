@@ -10,17 +10,20 @@ import { ENTER_PRODUCT, tale, type EnterProductDetail } from "@/lib/tale";
 /** 클릭 판정 전용 재질: 화면에 전혀 그리지 않는다 (setGroupOpacity 로 투명도가 바뀌어도 안 보임 — 투명 재질로 하면 흰 사각형이 보였었음) */
 export const HitMaterial = () => <meshBasicMaterial colorWrite={false} depthWrite={false} transparent opacity={0} />;
 
+/** 씬 그룹의 부품들 — 화면 채우기 묶음(Fill.tsx, userData.fill) 안의 배경 부품도 포함 */
+const kids = (group: THREE.Object3D) => group.children.flatMap((o) => (o.userData.fill ? o.children : [o]));
+
 /**
  * 부품 id 로 찾기. 추출 시 겹침 순서 때문에 `<id>__2` 같은 조각으로 나뉠 수 있어 함께 모은다.
  * (각 조각은 같은 피벗 위치의 그룹이므로 같은 회전·이동을 주면 하나처럼 움직인다)
  */
 export function partsOf(group: THREE.Object3D, id: string): THREE.Object3D[] {
-  return group.children.filter((o) => o.name === id || o.name.startsWith(`${id}__`));
+  return kids(group).filter((o) => o.name === id || o.name.startsWith(`${id}__`));
 }
 
 /** partsOf + `<id>-title` 같은 하위 부품까지 (컬렉션 패널의 제목·제품·장식) */
 export function partsWithChildren(group: THREE.Object3D, id: string): THREE.Object3D[] {
-  return group.children.filter((o) => o.name === id || o.name.startsWith(`${id}__`) || o.name.startsWith(`${id}-`));
+  return kids(group).filter((o) => o.name === id || o.name.startsWith(`${id}__`) || o.name.startsWith(`${id}-`));
 }
 
 /** 처음 위치 기억 (흔들림·부유 연출은 이 위치 기준으로 더한다) */

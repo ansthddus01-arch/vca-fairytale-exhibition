@@ -16,8 +16,8 @@ export const tale = {
 };
 
 /**
- * 알라딘 향수 호버 정보 (3D → DOM). AladdinWorld 가 매 프레임 향수 하이라이트 중심의 화면 좌표를 계산해 넣고,
- * AladdinLabels(DOM)가 그 자리에 이름·"오 드 퍼퓸"을 그린다 (카메라 패럴랙스까지 정확히 따라감)
+ * 알라딘 씬 DOM 글씨 자리 (3D → DOM). AladdinWorld 가 매 프레임 화면 좌표를 계산해 넣고,
+ * AladdinLabels(DOM)가 그 자리에 그린다 (지금은 "lamp-hint" 램프 안내만 — 향수 정보 글씨는 2026-11-30 삭제)
  */
 export const aladdinLabels: Record<string, { x: number; y: number; s: number; o: number }> = {};
 

@@ -13,7 +13,7 @@
       "h": 1097,
       "depth": -300,
       "order": 0,
-      "layers": 441
+      "layers": 438
     },
     {
       "id": "carpet",
@@ -23,8 +23,8 @@
       "w": 1421,
       "h": 959,
       "depth": 0,
-      "order": 488,
-      "layers": 46
+      "order": 485,
+      "layers": 49
     },
     {
       "id": "tassel-lt",
@@ -151,6 +151,17 @@
       "depth": 20,
       "order": 607,
       "layers": 1
+    },
+    {
+      "id": "close__2",
+      "file": "aladdin-detail/close__2.webp",
+      "x": 1651,
+      "y": 120,
+      "w": 23,
+      "h": 22,
+      "depth": 20,
+      "order": 612,
+      "layers": 2
     }
   ],
   "texts": [

@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import DetailClientLoader from "@/components/detail/DetailClientLoader";
+import BackButton from "@/components/ui/BackButton";
 import { products } from "@/data/products";
 import { isTale, TALE_LABEL, TALES, type Tale } from "@/lib/scenes";
 
@@ -38,6 +39,7 @@ async function DetailContent({ params, searchParams }: Pick<PageProps<"/[tale]/d
       ) : (
         <div style={{ height: `${list.length * 100}vh` }} />
       )}
+      <BackButton href={`/${tale}`} label="동화 장면으로" scene={`${tale}-detail`} />{/* 2026-11-30 사용자 요청: 왼쪽 위 뒤로가기 → 동화 씬 */}
     </main>
   );
 }

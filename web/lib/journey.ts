@@ -1,23 +1,25 @@
-// 여정(/) 공유 상태 — tigris 식 스크롤 진행 (2026-11-27). 스크롤 진행률이 값을 scrub 하고, 위로 올리면 되감긴다.
+// 여정(/) 공유 상태 — 히어로_01·02 는 스크롤 진행 (scrub, 위로 올리면 되감김), 그 뒤는 클릭 (2026-11-30)
 //
 //   intro      히어로_01 성 전경. 성문 펄스. 아래로 스크롤(또는 성문 클릭 = 자동 스크롤) →
 //   entering   성문 쪽으로 확대 + 성문이 바깥으로 열림(은은한 빛) → 히어로_02 로 겹쳐 전환, 문구·"전시관 입장" 등장
-//   opened     게이트에 머묾. 계속 스크롤(또는 "전시관 입장" 클릭) →
-//   passing    문 통과 → 화이트 플래시
-//   collection 컬렉션. 패널 클릭 → 동화 페이지
+//   opened     게이트에 머묾 (스크롤 끝). "전시관 입장" 클릭 →
+//   passing    문 통과 → 화이트 플래시 (시간 연출)
+//   collection 컬렉션 (스크롤 없음). 패널 클릭 → 동화 페이지
 //
-// 값(castle/gateIn/pass/coll)은 Journey.tsx 의 ScrollTrigger 타임라인이 정하고, enter 는 패널 클릭 시 시간 기반.
+// castle/gateIn 은 Journey.tsx 의 ScrollTrigger 타임라인, pass/coll 은 "전시관 입장" 클릭 타임라인, enter 는 패널 클릭 타임라인.
 // DOM(Journey.tsx)과 3D(JourneyWorld.tsx useFrame)가 함께 읽는다. 리렌더 없이 공유하려고 mutable 객체로 둔다.
 
 /**
- * 스크롤 길이·템포 (단위: 화면 1장 분량의 스크롤). tigris 처럼 느리고 묵직하게 — 사용자와 조정하는 값
- *   castle 성문 확대·열림·게이트 전환 / gateHold 게이트에 머묾 / pass 문 통과 / coll 컬렉션 도착
- *   scrub: 스크롤을 따라가는 지연(초) — 클수록 묵직 / autoScroll: 클릭 시 자동 스크롤 시간(초)
+ * 스크롤 길이·템포 — 사용자와 조정하는 값
+ *   2026-11-30 사용자 요청: 스크롤은 히어로_01·02 에서만. 게이트 → 컬렉션은 "전시관 입장" 클릭으로만 (시간 연출)
+ *   castle 성문 확대·열림·게이트 전환 / gateHold 게이트에 머묾   (단위: 화면 1장 분량의 스크롤)
+ *   pass 문 통과 / coll 컬렉션 도착                              (단위: 초 — 클릭 후 시간 연출)
+ *   scrub: 스크롤을 따라가는 지연(초) — 클수록 묵직 / autoScroll: 성문 클릭 시 자동 스크롤 시간(초)
  */
 const SEG = { castle: 3.2, gateHold: 1.2, pass: 2.4, coll: 1.6 };
 export const JOURNEY = {
   seg: SEG,
-  trackVh: 100 + (SEG.castle + SEG.gateHold + SEG.pass + SEG.coll) * 100,
+  trackVh: 100 + (SEG.castle + SEG.gateHold) * 100,
   scrub: 1.4,
   autoScroll: 3.2,
 };

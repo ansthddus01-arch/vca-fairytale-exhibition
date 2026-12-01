@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import type { LayoutText } from "@/lib/scene-layout";
+import { assetUrl, type LayoutText } from "@/lib/scene-layout";
 
 /** PSD 폰트명 → CSS (Pretendard 굵기, 마루 부리) */
 function fontStyle(font = ""): CSSProperties {
@@ -27,6 +27,14 @@ export default function StageText({
   style?: CSSProperties;
 } & React.HTMLAttributes<HTMLElement>) {
   const [x1, y1, x2, y2] = t.bbox;
+  if (t.file) {
+    return (
+      <Tag {...rest} className={`absolute ${className}`} style={{ left: x1, top: y1, width: x2 - x1, height: y2 - y1, ...style }}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={assetUrl(t.file)} alt={t.text.replace(/\s+/g, " ")} draggable={false} className="h-full w-full" />
+      </Tag>
+    );
+  }
   const lines = t.text.split("\n").length;
   const size = t.size ?? 16;
   const align = t.align ?? "left";

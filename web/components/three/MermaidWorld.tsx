@@ -1,14 +1,15 @@
-"use client";
+﻿"use client";
 
 import { useFrame } from "@react-three/fiber";
 import { use, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { easeIn, easeInOut, hash, lerp, seg } from "@/lib/math";
 import { loadLayout, type LayoutPart } from "@/lib/scene-layout";
-import { CAMERA_Z } from "@/lib/stage";
+import { CAMERA_Z, type StageFrame } from "@/lib/stage";
 import { useExperience } from "@/lib/store";
 import { tale } from "@/lib/tale";
-import LayerPlane, { placeWorld, setGroupOpacity, setGroupTint } from "./LayerPlane";
+import { ScenePlanes } from "./Fill";
+import { placeWorld, setGroupOpacity, setGroupTint } from "./LayerPlane";
 import { baseOf, HitMaterial, partsOf, productHit } from "./shared";
 
 /**
@@ -116,7 +117,9 @@ export default function MermaidWorld() {
   const fogRise = useRef(0); // 연기 피어오름 0~1
   const fogAnchor = useRef("shell-center"); // 연기가 나타날 조개 (마지막으로 호버한 조개)
   const spotLean = useRef(0); // 햇빛 기울기 (마우스 x, 부드럽게 따라감)
-  const frame = { w: layout.width, h: layout.height };
+  // 화면 맞춤 = coverWide (2026-12-02 사용자 "좌우 요소들을 복사 붙여넣기해서 좌우반전한 걸로 되어 있어 … 반응형 위가 빈공간"):
+  //   넓은 화면은 가로 맞춤, 세로로 긴 화면은 조개 5개(176~1744)가 보이는 폭까지 높이에 맞춤. pad = 마우스 패럴랙스 여유(앞 바위가 약 31px 움직임)
+  const frame = useMemo<StageFrame>(() => ({ w: layout.width, h: layout.height, fit: "coverWide", keepW: 1600, pad: 32 }), [layout.width, layout.height]);
 
   const parts = useMemo(
     // 반짝임(glint)은 끔: 넓은 크림색 물결 면에 가로 줄무늬가 생겼음. 일렁임만
@@ -237,9 +240,7 @@ export default function MermaidWorld() {
 
   return (
     <group ref={groupRef} name="mermaid">
-      {parts.map((p) => (
-        <LayerPlane key={p.id} part={p} canvasW={layout.width} canvasH={layout.height} />
-      ))}
+      <ScenePlanes slug="mermaid" parts={parts} canvasW={layout.width} canvasH={layout.height} />
       {/* 조개 클릭·호버 영역 (조개 가운데 75%) */}
       {SHELLS.map(([sid, , index]) => {
         const b = box(sid);

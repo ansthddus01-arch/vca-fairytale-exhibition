@@ -1,17 +1,20 @@
-"use client";
+﻿"use client";
 
+import { useTexture } from "@react-three/drei";
 import { useRouter } from "next/navigation";
-import { use, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { use, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import Stage from "@/components/stage/Stage";
 import StageText from "@/components/stage/StageText";
-import { CTA, DETAIL_IMAGE_BOX } from "@/data/detail";
+import CloseButton from "@/components/ui/CloseButton";
+import { CTA, DETAIL_IMAGE_BOX, DETAIL_IMAGE_CLIP } from "@/data/detail";
 import { products } from "@/data/products";
 import { gsap } from "@/lib/gsap";
+import { detailFrame } from "@/lib/stage";
 import { assetUrl, loadLayout, type LayoutText } from "@/lib/scene-layout";
 import type { Tale } from "@/lib/scenes";
 import { useCart, useExperience } from "@/lib/store";
-import { edgeShift } from "@/lib/stage";
 import { detail } from "@/lib/tale";
+import { navigateWithVeil } from "@/lib/veil";
 import type { Swiper as SwiperType } from "swiper";
 import { EffectCreative, Keyboard, Mousewheel, Navigation, Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -47,6 +50,16 @@ export default function DetailClient({ tale, initial }: { tale: Tale; initial: n
   const list = products[tale];
   const N = list.length;
   const router = useRouter();
+  useEffect(() => {
+    if (tale !== "aladdin") return;
+    router.prefetch("/aladdin");
+    void loadLayout("aladdin").then(({ parts }) => {
+      for (const part of parts) useTexture.preload(assetUrl(part.file));
+      useTexture.preload(assetUrl("mermaid/fog.webp"));
+    }).catch(() => {
+      // 장면을 미리 불러오지 못해도 닫기 이동은 가능하다.
+    });
+  }, [router, tale]);
   const ready = useExperience((s) => s.ready);
   const addToCart = useCart((s) => s.add);
 
@@ -58,9 +71,6 @@ export default function DetailClient({ tale, initial }: { tale: Tale; initial: n
   const shown = useRef(start); // 지금 화면에 보이는 제품 (전환 애니메이션 기준)
   const busy = useRef<gsap.core.Timeline | null>(null);
   const swiperRef = useRef<SwiperType | null>(null);
-  const dotsRef = useRef<HTMLDivElement>(null); // Swiper Pagination 이 점을 그리는 곳 (화면 잘림 방지 이동에도 사용)
-  const textRef = useRef<HTMLDivElement>(null); // 문구·버튼 묶음 (화면 아래가 잘릴 때 함께 올림)
-  const closeRef = useRef<HTMLButtonElement>(null);
 
   // PSD 위치
   const part = (id: string) => layout.parts.find((p) => p.id === id);
@@ -183,30 +193,12 @@ export default function DetailClient({ tale, initial }: { tale: Tale; initial: n
     return () => gsap.ticker.remove(tick);
   }, []);
 
-  // 위아래가 잘려도(cover) UI 는 화면 안에 (화면 가장자리에서 최소 24px):
-  //  - 아래 점(페이지네이션): PSD 맨 아래 점이 화면 밖으로 나가 사라졌음 (사용자 지적) → 잘린 만큼 위로
-  //  - 문구·버튼이 화면 아래쪽에 있는 상세(인어공주: 버튼 아래 끝 1059px)는 문구·버튼·점을 **함께** 같은 만큼 위로
-  //    (점만 올리면 문구와 겹침). 라푼젤처럼 문구가 가운데 있으면 점만
-  //  - 닫기(X)가 화면 위에 너무 붙으면(인어공주 70px) 아래로 — 3D 닫기 이미지도 DetailWorld 가 같은 값으로 옮김
-  const textAtBottom = !!cartT && cartT.bbox[3] > layout.height * 0.75;
-  useEffect(() => {
-    const dots = layout.parts.find((q) => q.id === "dots");
-    const close = layout.parts.find((q) => q.id === "close");
-    const frame = { w: layout.width, h: layout.height };
-    const btnBottom = cartT ? (cartT.bbox[1] + cartT.bbox[3]) / 2 + 28.5 : 0;
-    const fit = () => {
-      const dotsUp = dots ? edgeShift(innerWidth, innerHeight, frame, 0, dots.y + dots.h).up : 0;
-      const textUp = textAtBottom ? edgeShift(innerWidth, innerHeight, frame, 0, btnBottom).up : 0;
-      const up = Math.max(dotsUp, textUp);
-      if (dotsRef.current) dotsRef.current.style.translate = up ? `0 ${-up}px` : "";
-      if (textRef.current) textRef.current.style.translate = textAtBottom && up ? `0 ${-up}px` : "";
-      const down = close ? edgeShift(innerWidth, innerHeight, frame, close.y, layout.height).down : 0;
-      if (closeRef.current) closeRef.current.style.translate = down ? `0 ${down}px` : "";
-    };
-    fit();
-    addEventListener("resize", fit);
-    return () => removeEventListener("resize", fit);
-  }, [layout, cartT, textAtBottom]);
+  // 점·문구·버튼 = 상세 PSD 자리 그대로 (2026-12-01 사용자 "인어공주02 점 페이지네이션과 텍스트 디자인 확인 후 위치 수정").
+  // 화면 맞춤이 "디자인 전체 보이기"라 화면 밖으로 잘리지 않으므로, 예전의 가장자리 여백 때문에 올리던 이동(edgeShift)과
+  // 인어공주 점을 버튼 아래로 옮기던 것(2026-11-30)은 없앰 — 인어공주 점은 디자인대로 조개 받침 아래(757)
+  const dotsTop = layout.parts.find((q) => q.id === "dots")?.y;
+  // 3D DetailWorld 와 같은 화면 맞춤 (인어공주02 coverWide — lib/stage.ts detailFrame)
+  const frame = useMemo(() => detailFrame(`${tale}-detail`, layout.width, layout.height), [tale, layout.width, layout.height]);
 
   // ESC 로 전화 모달 닫기
   useEffect(() => {
@@ -232,7 +224,7 @@ export default function DetailClient({ tale, initial }: { tale: Tale; initial: n
   return (
     // 한 화면 고정 (세로 스크롤·스크롤바 없음)
     <div className="relative h-svh overflow-hidden">
-      <Stage canvasW={layout.width} canvasH={layout.height}>
+      <Stage frame={frame}>
         {/* 제품: Swiper (2026-11-27 사용자 요청). 제품 위치·크기는 PSD 제품 자리 그대로.
             Swiper 상자는 **화면 전체**(PSD 캔버스) — 제품 주변만이면 바깥에서 끌 때 안 넘어갔음 (사용자 지적).
             버튼·화살표·점은 뒤에 그려져 위에 있으므로 클릭은 그대로 됨 */}
@@ -281,9 +273,23 @@ export default function DetailClient({ tale, initial }: { tale: Tale; initial: n
                   document.body.style.cursor = "";
                 }}
               >
-                {list.map((q, qi) => (
+                {list.map((q, qi) => {
+                  // 제품별 자리 보정(nudge) + 둥근 선 자르기(clip, 캔버스 좌표 → 이 상자 기준)
+                  const bx = productBox.x + (q.nudge?.[0] ?? 0), by = productBox.y + (q.nudge?.[1] ?? 0);
+                  const clip = DETAIL_IMAGE_CLIP[tale];
+                  return (
                   <SwiperSlide key={q.id}>
-                    <div data-dfloat="" className="absolute" style={{ left: productBox.x, top: productBox.y, width: productBox.w, height: productBox.h }}>
+                    <div
+                      data-dfloat=""
+                      className="absolute"
+                      style={{
+                        left: bx,
+                        top: by,
+                        width: productBox.w,
+                        height: productBox.h,
+                        clipPath: clip ? `polygon(${clip.map(([x, y]) => `${x - bx}px ${y - by}px`).join(",")})` : undefined,
+                      }}
+                    >
                     <div
                       data-dprod=""
                       className="group relative h-full w-full cursor-grab opacity-0"
@@ -308,13 +314,14 @@ export default function DetailClient({ tale, initial }: { tale: Tale; initial: n
                     </div>
                     </div>
                   </SwiperSlide>
-                ))}
+                  );
+                })}
               </Swiper>
           </div>
         )}
 
-        {/* 문구·버튼 묶음: 위치는 PSD 그대로 (묶음 상자 = PSD 캔버스 전체). 화면 아래가 잘리면 함께 위로 */}
-        <div ref={textRef} className="pointer-events-none absolute inset-0">
+        {/* 문구·버튼 묶음: 위치는 PSD 그대로 (묶음 상자 = PSD 캔버스 전체) */}
+        <div className="pointer-events-none absolute inset-0">
         {/* 문구 (PSD 위치·글꼴, 내용은 제품 데이터) */}
         {nameT && <StageText t={{ ...nameT, text: p.name }} as="h1" data-dtext="" className="opacity-0" />}
         {materialT && <StageText t={{ ...materialT, text: p.material }} data-dtext="" className="opacity-0" />}
@@ -326,10 +333,9 @@ export default function DetailClient({ tale, initial }: { tale: Tale; initial: n
         <DetailCta tale={tale} cartT={cartT} phoneT={phoneT} onCart={onCart} onPhone={() => setPhoneOpen(true)} />
         </div>
 
-        {/* 좌우 화살표(Swiper Navigation)·닫기: 이미지는 3D, 클릭 영역만 DOM */}
+        {/* 좌우 화살표(Swiper Navigation): 이미지는 3D, 클릭 영역만 DOM */}
         <button type="button" aria-label="이전 제품" data-dui="" data-swiper-prev={tale} className="pointer-events-auto absolute cursor-pointer opacity-0" style={hit("nav-prev")} />
         <button type="button" aria-label="다음 제품" data-dui="" data-swiper-next={tale} className="pointer-events-auto absolute cursor-pointer opacity-0" style={hit("nav-next")} />
-        <button ref={closeRef} type="button" aria-label="닫기" data-dui="" onClick={() => router.push(`/${tale}`)} className="pointer-events-auto absolute opacity-0" style={hit("close")} />
 
         {/* 같은 제품 사진 점 (알라딘 PSD 향수 아래 점, 2026-11-27 사용자 답변 "제품 사진 넘기기"). 제품 넘기기와 별개.
             사진 수만큼(알라딘 2장 = 정면·꽃 장식). 자동 넘김·호버로 사진이 바뀌면 점도 함께 바뀜. PSD 점 5px·간격 10px */}
@@ -359,13 +365,12 @@ export default function DetailClient({ tale, initial }: { tale: Tale; initial: n
         {/* 점(Swiper Pagination): 제품 수만큼 Swiper 가 그림 (PSD 점 위치·크기 5px·간격 20px, 색은 동화별 --dot) */}
         {dotsBox && (
           <div
-            ref={dotsRef}
             data-dui=""
             data-swiper-dots={tale}
             className="absolute flex opacity-0"
             style={{
               left: dotsBox.x + dotsBox.w / 2 - dotsW / 2,
-              top: dotsBox.y,
+              top: dotsTop ?? dotsBox.y,
               gap: dotGap,
               ["--dot" as string]: ("dots" in theme ? theme.dots : undefined) ?? theme.line,
               ["--dot-size" as string]: `${dotSize}px`,
@@ -374,6 +379,11 @@ export default function DetailClient({ tale, initial }: { tale: Tale; initial: n
         )}
       </Stage>
 
+      {/* 닫기(X): 화면 오른쪽 위 70px, 뒤로가기 버튼과 같은 높이 (2026-12-01) → 동화 씬으로 */}
+      <CloseButton onClick={() => {
+        if (tale === "aladdin") router.push("/aladdin");
+        else navigateWithVeil(() => router.push(`/${tale}`));
+      }} />
 
       {/* 전화 주문 안내 (번호·운영시간 더미) */}
       {phoneOpen && <PhoneOrderDialog product={p} onClose={() => setPhoneOpen(false)} />}

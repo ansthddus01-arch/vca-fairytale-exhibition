@@ -8,6 +8,6 @@ const Journey = dynamic(() => import("./Journey"), {
   loading: () => <div style={{ height: "100vh" }} />,
 });
 
-export default function JourneyClient() {
-  return <Journey />;
+export default function JourneyClient({ directCollection = false }: { directCollection?: boolean }) {
+  return <Journey directCollection={directCollection} />;
 }

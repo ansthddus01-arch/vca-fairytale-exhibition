@@ -443,7 +443,8 @@
       "color": "#fdf1ca",
       "tracking": -25,
       "leading": null,
-      "align": "center"
+      "align": "center",
+      "file": "collection/text-1.webp"
     },
     {
       "id": "text-2",
@@ -460,7 +461,8 @@
       "color": "#fdf1ca",
       "tracking": -25,
       "leading": null,
-      "align": "center"
+      "align": "center",
+      "file": "collection/text-2.webp"
     },
     {
       "id": "text-3",
@@ -477,7 +479,8 @@
       "color": "#fdf1ca",
       "tracking": -25,
       "leading": 72.0,
-      "align": "center"
+      "align": "center",
+      "file": "collection/text-3.webp"
     }
   ]
 }

@@ -354,6 +354,23 @@ def bleed_alpha(img: Image.Image, max_r: int = 64) -> Image.Image:
     return Image.fromarray(out, "RGBA")
 
 
+def merge_cinderella_room(parts: list[dict]) -> None:
+    """PSD 벽과 방을 한 장으로 합쳐 확대할 때 기둥 경계에 색이 새지 않게 한다."""
+    wall = next(p for p in parts if p["id"] == "wall")
+    room = next(p for p in parts if p["id"] == "room")
+    room_file = ASSETS / room["file"]
+    offset = (wall["x"] - room["x"], wall["y"] - room["y"])
+    with Image.open(ASSETS / wall["file"]) as wall_image, Image.open(room_file) as room_image:
+        background = Image.new("RGBA", room_image.size)
+        background.alpha_composite(wall_image.convert("RGBA"), offset)
+        background.alpha_composite(room_image.convert("RGBA"))
+    bleed_alpha(background).save(room_file, "WEBP", lossless=True, exact=True)
+    room["order"] = wall["order"]
+    room["layers"] += wall["layers"]
+    parts.remove(wall)
+    (ASSETS / wall["file"]).unlink()
+
+
 def extract(slug: str):
     t0 = time.time()
     psd = PSDImage.open(psd_path(slug))
@@ -451,7 +468,9 @@ def extract(slug: str):
         parts.append(part)
         print(f"   {rule['id']:<24} {part['w']}x{part['h']} @({part['x']},{part['y']}) layers={len(leaves)}", flush=True)
 
-    texts = collect_texts(idx)
+    if slug == "cinderella":
+        merge_cinderella_room(parts)
+    texts = collect_texts(idx, out_dir if slug == "collection" else None)
 
     parts.sort(key=lambda p: p["order"])
     layout = {"scene": slug, "source": psd_path(slug).name, "width": psd.width, "height": psd.height, "parts": parts, "texts": texts}
@@ -493,21 +512,27 @@ def recompose(parts: list[dict], W: int, H: int) -> Image.Image:
     return out
 
 
-def collect_texts(idx: Index) -> list[dict]:
+def collect_texts(idx: Index, image_dir: Path | None = None) -> list[dict]:
     texts = []
     for l in idx.layers:
         if l.kind == "type" and visible_chain(idx, l):
             e = text_entry(idx, l)
             e["id"] = f"text-{len(texts) + 1}"
+            if image_dir is not None:
+                image = l.topil()
+                if image is not None:
+                    file = f"{e['id']}.webp"
+                    image.save(image_dir / file, "WEBP", lossless=True)
+                    e["file"] = f"{image_dir.name}/{file}"
             texts.append(e)
     return texts
 
 
 def update_texts(slug: str):
-    """이미지는 그대로 두고 레이아웃 JSON 의 texts 만 갱신."""
+    """텍스트 레이아웃과 컬렉션의 텍스트 이미지만 갱신."""
     path = ASSETS / "layout" / f"{slug}.json"
     layout = json.loads(path.read_text(encoding="utf-8"))
-    layout["texts"] = collect_texts(Index(PSDImage.open(psd_path(slug))))
+    layout["texts"] = collect_texts(Index(PSDImage.open(psd_path(slug))), ASSETS / slug if slug == "collection" else None)
     path.write_text(json.dumps(layout, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"== {slug}: texts={len(layout['texts'])}", flush=True)
 

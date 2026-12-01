@@ -5,17 +5,6 @@
   "height": 1080,
   "parts": [
     {
-      "id": "wall",
-      "file": "cinderella/wall.webp",
-      "x": 0,
-      "y": -9,
-      "w": 1920,
-      "h": 1089,
-      "depth": -300,
-      "order": 0,
-      "layers": 5
-    },
-    {
       "id": "room",
       "file": "cinderella/room.webp",
       "x": -39,
@@ -23,8 +12,19 @@
       "w": 1987,
       "h": 1146,
       "depth": -50,
+      "order": 0,
+      "layers": 737
+    },
+    {
+      "id": "clock-sparkles",
+      "file": "cinderella/clock-sparkles.webp",
+      "x": 614,
+      "y": -6,
+      "w": 695,
+      "h": 681,
+      "depth": -190,
       "order": 5,
-      "layers": 733
+      "layers": 7
     },
     {
       "id": "clover-3",
@@ -145,8 +145,8 @@
       "layers": 14
     },
     {
-      "id": "clock-sparkles",
-      "file": "cinderella/clock-sparkles.webp",
+      "id": "clock-sparkles__2",
+      "file": "cinderella/clock-sparkles__2.webp",
       "x": 646,
       "y": 34,
       "w": 627,

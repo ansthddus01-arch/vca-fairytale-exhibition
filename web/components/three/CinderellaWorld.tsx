@@ -6,10 +6,11 @@ import { use, useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { easeIn, easeInOut, lerp, seg } from "@/lib/math";
 import { assetUrl, loadLayout, type LayoutPart } from "@/lib/scene-layout";
-import { CAMERA_Z } from "@/lib/stage";
+import { CAMERA_Z, type StageFrame } from "@/lib/stage";
 import { useExperience } from "@/lib/store";
 import { tale } from "@/lib/tale";
-import LayerPlane, { placeWorld, setGroupTint } from "./LayerPlane";
+import { ScenePlanes } from "./Fill";
+import { placeWorld, setGroupTint } from "./LayerPlane";
 import { baseOf, HitMaterial, PLANE_VERT, partsOf, productHit } from "./shared";
 
 /**
@@ -165,7 +166,8 @@ export default function CinderellaWorld() {
   const hover = useRef(0);
   const pulse = useRef(0); // 0~1 펄스 (윤슬 밝기에도)
   const glow = useRef(0); // 클릭 유도 빛 세기
-  const frame = { w: layout.width, h: layout.height };
+  // 세로로 긴 화면에서는 장면 전체를 cover (시계가 방 그림의 원에 붙어 있어 배경만 키우면 어긋남 — 2026-12-01). 넓은 화면은 contain + 배경 채우기
+  const frame: StageFrame = { w: layout.width, h: layout.height, fit: "coverTall" };
   const parts = useMemo(
     () =>
       layout.parts.map((p) =>
@@ -236,11 +238,22 @@ export default function CinderellaWorld() {
   const clock = box("clock-face");
   return (
     <group ref={groupRef} name="cinderella">
-      {parts.map((p) => (
-        <LayerPlane key={p.id} part={p} canvasW={layout.width} canvasH={layout.height} />
-      ))}
-      {room && <StairGlint room={room} canvasW={layout.width} canvasH={layout.height} pulse={pulse} />}
-      {room && <InviteGlow depth={room.depth} order={room.order + 0.6} canvasW={layout.width} canvasH={layout.height} level={glow} />}
+      {/* 방·계단은 화면 채우기 배경 → 계단 윤슬·계단 빛도 방과 같이 커져야 어긋나지 않는다 */}
+      <ScenePlanes
+        slug="cinderella"
+        parts={parts}
+        canvasW={layout.width}
+        canvasH={layout.height}
+        extraDepth={room?.depth}
+        bgExtra={
+          room && (
+            <>
+              <StairGlint room={room} canvasW={layout.width} canvasH={layout.height} pulse={pulse} />
+              <InviteGlow depth={room.depth} order={room.order + 0.6} canvasW={layout.width} canvasH={layout.height} level={glow} />
+            </>
+          )
+        }
+      />
       {/* 시계 클릭 영역 (원형에 가깝게 시계판 85%) */}
       {clock && (
         <mesh position={[clock.x, clock.y, clock.z + 1]} onPointerOver={hit.over} onPointerMove={hit.over} onPointerOut={hit.out} onClick={hit.click}>

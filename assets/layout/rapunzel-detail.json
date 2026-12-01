@@ -9,22 +9,33 @@
       "file": "rapunzel-detail/backdrop.webp",
       "x": 0,
       "y": 0,
-      "w": 1948,
-      "h": 1169,
+      "w": 1920,
+      "h": 1080,
       "depth": -300,
       "order": 0,
-      "layers": 50
+      "layers": 8
     },
     {
       "id": "lantern",
       "file": "rapunzel-detail/lantern.webp",
-      "x": 194,
-      "y": 62,
-      "w": 1580,
-      "h": 1008,
+      "x": 312,
+      "y": 89,
+      "w": 649,
+      "h": 755,
       "depth": 0,
-      "order": 52,
-      "layers": 12
+      "order": 9,
+      "layers": 35
+    },
+    {
+      "id": "backdrop__2",
+      "file": "rapunzel-detail/backdrop__2.webp",
+      "x": 0,
+      "y": 62,
+      "w": 1948,
+      "h": 1107,
+      "depth": -300,
+      "order": 45,
+      "layers": 19
     },
     {
       "id": "product",
@@ -40,13 +51,13 @@
     {
       "id": "close",
       "file": "rapunzel-detail/close.webp",
-      "x": 1816,
+      "x": 1815,
       "y": 113,
-      "w": 35,
+      "w": 36,
       "h": 36,
       "depth": 20,
       "order": 80,
-      "layers": 2
+      "layers": 8
     },
     {
       "id": "nav-prev",
