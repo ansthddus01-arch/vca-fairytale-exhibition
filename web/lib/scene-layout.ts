@@ -212,12 +212,11 @@ export const FILL: Record<
     holes: [[977, 250, 50]],
     patchFrom: [[1068, 250]],
   },
-  // 방(벽·계단·난간) 전체 + 난간 기둥 클로버·깃발 호박마차(방 그림에 붙어 있음). 시계는 그대로 → 시계 가운데 기준(시계가 벽 원 안에 그대로)
-  // (세로로 긴 화면은 장면 전체 cover — CinderellaWorld frame.fit "coverTall")
+  // 방과 시계는 같은 프레임 배율을 사용한다. 계단 효과는 방 평면에 붙어 있다.
   cinderella: {
     bg: ["room", "clover-1", "clover-2", "clover-3", "clover-4", "clover-5", "clover-6", "carriage-l", "carriage-r"],
     anchor: [960, 345],
-    margin: true,
+    margin: false,
   },
   // 하늘·구름·별 + 아래 양쪽 모서리 덤불. 램프·바위 전시대·향수·전등은 그대로 → 화면 아래(바닥) 기준.
   // keep (2026-12-01 사용자 "알라딘01 반응형이랑 브라우저 웹 크기로 볼 때 배경 요소가 안 맞네" — 키운 언덕·구름·덤불이 램프 바위·전시대와 어긋났음):

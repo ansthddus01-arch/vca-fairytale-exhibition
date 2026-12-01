@@ -27,8 +27,10 @@ export type StageFrame = {
    * → 디자인 바깥(거울·키운 배경)이 거의 안 보이고 디자인 그대로 (2026-12-02 사용자 "디자인과 반드시 똑같이, 배경요소를 꼭 똑같이")
    */
   keepW?: number;
-  /** coverWide: 마우스 패럴랙스로 드러나는 가장자리 여유 (PSD px, 세로는 × PARALLAX_Y) — 그만큼 조금 더 키워 디자인 밖이 안 보이게 */
+  /** cover / coverWide: 마우스 패럴랙스에 필요한 가장자리 여유 (PSD px, 세로는 × PARALLAX_Y). */
   pad?: number;
+  /** 가로 화면에서 위쪽 디자인을 살릴 때 남길 패럴랙스 여유 (PSD px). */
+  topInset?: number;
   /** 가로 화면에서 바닥을 살릴 때 남길 패럴랙스 여유 (PSD px). */
   bottomInset?: number;
 };
@@ -70,6 +72,9 @@ export function coverZoom(viewW: number, viewH: number, frame: StageFrame = FRAM
 /** DOM 에서 같은 맞춤: PSD 1px 이 화면 몇 px 인지 (디자인 전체가 들어가는 배율 = 작은 쪽, fit "cover" 면 큰 쪽) */
 export function coverScale(viewW: number, viewH: number, frame: StageFrame = FRAME_1080) {
   const sx = viewW / frame.w, sy = viewH / frame.h;
+  if (frame.fit === "cover" && frame.pad) {
+    return Math.max(viewW / (frame.w - 2 * frame.pad), viewH / (frame.h - 2 * frame.pad * PARALLAX_Y));
+  }
   if (frame.fit === "coverWide") {
     // 넓은 화면 = 가로 맞춤, 세로로 긴 화면 = keepW 폭이 보이는 데까지 높이에 맞춤 → 위 빈 곳이 거의 없음
     // (2026-12-02 컬렉션 "클로버 천막이 두개로 보여" — 위 빈 곳을 키운 홀로 채우다 깃발이 하나 더 보였음)
@@ -91,6 +96,7 @@ export function coverScale(viewW: number, viewH: number, frame: StageFrame = FRA
  */
 export function stageDrop(viewW: number, viewH: number, frame: StageFrame = FRAME_1080, scale = coverScale(viewW, viewH, frame)) {
   const gap = (viewH - frame.h * scale) / 2;
+  if (gap < 0 && frame.topInset !== undefined) return Math.max(0, -gap - frame.topInset * scale);
   if (gap < 0 && frame.bottomInset !== undefined) return Math.min(0, gap + frame.bottomInset * scale);
   return Math.max(0, gap);
 }

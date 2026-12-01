@@ -166,8 +166,8 @@ export default function CinderellaWorld() {
   const hover = useRef(0);
   const pulse = useRef(0); // 0~1 펄스 (윤슬 밝기에도)
   const glow = useRef(0); // 클릭 유도 빛 세기
-  // 세로로 긴 화면에서는 장면 전체를 cover (시계가 방 그림의 원에 붙어 있어 배경만 키우면 어긋남 — 2026-12-01). 넓은 화면은 contain + 배경 채우기
-  const frame: StageFrame = { w: layout.width, h: layout.height, fit: "coverTall" };
+  // 방 아치와 시계를 같은 배율로 맞추고, 넓은 화면에서도 시계 위쪽 장식을 살린다.
+  const frame: StageFrame = { w: layout.width, h: layout.height, fit: "cover", pad: 30, topInset: 18 };
   const parts = useMemo(
     () =>
       layout.parts.map((p) =>
