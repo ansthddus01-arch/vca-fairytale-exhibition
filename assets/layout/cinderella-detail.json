@@ -49,6 +49,17 @@
       "layers": 2
     },
     {
+      "id": "close",
+      "file": "cinderella-detail/close.webp",
+      "x": 1809,
+      "y": 70,
+      "w": 41,
+      "h": 43,
+      "depth": 20,
+      "order": 923,
+      "layers": 6
+    },
+    {
       "id": "nav-prev",
       "file": "cinderella-detail/nav-prev.webp",
       "x": 490,
@@ -56,8 +67,8 @@
       "w": 48,
       "h": 48,
       "depth": 20,
-      "order": 925,
-      "layers": 3
+      "order": 934,
+      "layers": 1
     },
     {
       "id": "nav-next",
@@ -67,8 +78,8 @@
       "w": 48,
       "h": 48,
       "depth": 20,
-      "order": 929,
-      "layers": 3
+      "order": 939,
+      "layers": 1
     },
     {
       "id": "case",
@@ -78,7 +89,7 @@
       "w": 789,
       "h": 929,
       "depth": 0,
-      "order": 933,
+      "order": 941,
       "layers": 87
     },
     {
@@ -89,7 +100,7 @@
       "w": 47,
       "h": 9,
       "depth": 20,
-      "order": 1023,
+      "order": 1031,
       "layers": 3
     },
     {
@@ -100,19 +111,8 @@
       "w": 233,
       "h": 368,
       "depth": 10,
-      "order": 1026,
+      "order": 1034,
       "layers": 1
-    },
-    {
-      "id": "close",
-      "file": "cinderella-detail/close.webp",
-      "x": 1481,
-      "y": 105,
-      "w": 35,
-      "h": 34,
-      "depth": 20,
-      "order": 1036,
-      "layers": 6
     }
   ],
   "texts": [

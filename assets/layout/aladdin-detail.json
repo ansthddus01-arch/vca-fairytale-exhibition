@@ -16,6 +16,17 @@
       "layers": 438
     },
     {
+      "id": "close",
+      "file": "aladdin-detail/close.webp",
+      "x": 1809,
+      "y": 70,
+      "w": 41,
+      "h": 43,
+      "depth": 20,
+      "order": 485,
+      "layers": 6
+    },
+    {
       "id": "carpet",
       "file": "aladdin-detail/carpet.webp",
       "x": 254,
@@ -23,7 +34,7 @@
       "w": 1421,
       "h": 959,
       "depth": 0,
-      "order": 485,
+      "order": 491,
       "layers": 49
     },
     {
@@ -34,7 +45,7 @@
       "w": 70,
       "h": 104,
       "depth": 5,
-      "order": 537,
+      "order": 543,
       "layers": 10,
       "pivot": [
         296,
@@ -49,7 +60,7 @@
       "w": 75,
       "h": 111,
       "depth": 5,
-      "order": 550,
+      "order": 556,
       "layers": 10,
       "pivot": [
         264,
@@ -64,7 +75,7 @@
       "w": 70,
       "h": 104,
       "depth": 5,
-      "order": 563,
+      "order": 569,
       "layers": 10,
       "pivot": [
         1634,
@@ -79,7 +90,7 @@
       "w": 75,
       "h": 111,
       "depth": 5,
-      "order": 576,
+      "order": 582,
       "layers": 10,
       "pivot": [
         1661,
@@ -94,19 +105,8 @@
       "w": 176,
       "h": 390,
       "depth": 10,
-      "order": 587,
+      "order": 593,
       "layers": 1
-    },
-    {
-      "id": "close",
-      "file": "aladdin-detail/close.webp",
-      "x": 1645,
-      "y": 114,
-      "w": 35,
-      "h": 36,
-      "depth": 20,
-      "order": 598,
-      "layers": 2
     },
     {
       "id": "dots-product",
@@ -116,7 +116,7 @@
       "w": 35,
       "h": 5,
       "depth": 20,
-      "order": 600,
+      "order": 604,
       "layers": 3
     },
     {
@@ -127,7 +127,7 @@
       "w": 55,
       "h": 5,
       "depth": 20,
-      "order": 603,
+      "order": 607,
       "layers": 3
     },
     {
@@ -138,7 +138,7 @@
       "w": 20,
       "h": 35,
       "depth": 20,
-      "order": 606,
+      "order": 610,
       "layers": 1
     },
     {
@@ -149,19 +149,8 @@
       "w": 20,
       "h": 35,
       "depth": 20,
-      "order": 607,
+      "order": 611,
       "layers": 1
-    },
-    {
-      "id": "close__2",
-      "file": "aladdin-detail/close__2.webp",
-      "x": 1651,
-      "y": 120,
-      "w": 23,
-      "h": 22,
-      "depth": 20,
-      "order": 612,
-      "layers": 2
     }
   ],
   "texts": [

@@ -4,7 +4,7 @@
 > **상세 기획·화면별 스펙은 `SPEC.md`** 에 있다. 작업 전에 반드시 `SPEC.md` 를 먼저 읽을 것.
 > 이 파일은 (1) 작업 원칙 (2) 현재 진행 상태 (3) 지금까지의 결정 이력과 그 이유 (4) 실수했던 함정을 담는다.
 > 결정이 바뀌면 `SPEC.md` 와 이 파일을 함께 고친다.
-> 마지막 갱신: 2026-12-01 (11-30 작업 기록 + 12-01 폴더 이동·복구, 5장 "2026-11-30" / "2026-12-01")
+> 마지막 갱신 2026-12-02. 반응형 디자인 보정, 컬렉션 주소와 보드 판정, GitHub·Vercel 운영 배포를 반영했다.
 
 ---
 
@@ -98,7 +98,7 @@ Downloads/PSD/                   (2026-11-29 폴더 다시 이동 — 아래 구
 - **2026-11-29 폴더 다시 이동 (지금 상태)**: 또 Python 없음·`node_modules` 불완전·`web/scripts`·`web/public` 빠짐 → Python 3.13.17 사용자 설치(python.org 공식 설치 파일, 조용히 설치 `/quiet InstallAllUsers=0 PrependPath=1`) + `pip install psd-tools pillow`(1.27.0 / 13.0.0), `npm ci`, `scripts/sync-assets.mjs`·`shots.mjs` 재작성, `npx next typegen`. tsc·eslint 통과, 화면 확인 완료
   - 새 셸에서 `npm`·`python` 이 안 잡히면 아래 PATH 갱신 명령부터
   - 폴더 이동 후 점검 순서: Python → `check_psd_updates.py` → `npm ci` → scripts 확인 → `npm run dev` → 스크린샷
-- **2026-12-01 폴더 다시 이동 (지금 PC)**: Node v26.14.0 있음 (새 셸에서 PATH 안 잡히면 위 명령). Python 3.13.17 + psd-tools 1.27.0 + pillow 13.0.0 설치함 (2026-12-01, `%LOCALAPPDATA%\Programs\Python\Python313\python.exe`). **Git·GitHub CLI·Vercel CLI 없음** → GitHub push(배포) 불가 (설치: git-scm.com)
+- **현재 PC**는 Node v26.14.0과 Python 3.13.17, psd-tools 1.27.0, Pillow 13.0.0을 사용한다. Git이 PATH에 없을 때는 Git for Windows의 MinGit을 사용했다. GitHub 인증은 Git Credential Manager에서 진행했고 Vercel 상태는 GitHub 커밋 상태와 운영 주소로 확인했다.
   - PSD 렌더(composite)에 그라디언트 채우기가 있으면 scipy 필요 → `pip install "psd-tools[composite]"` (2026-12-01 설치함)
   - PSD 쌓임 순서를 바꿔야 할 때(디자인과 다르게 하라는 지시): PSD 를 메모리에서 고쳐(PixelLayer.frompil 로 레이어 끼우기) 전체를 다시 렌더하고 원래 렌더와 달라진 픽셀만 뽑는 방식이 가장 정확 (`tools/make_gate_wall.py`). 앞 부품을 따로 그려 붙이면 맞닿은 도형 틈(1px)이 생김
   - PSD 의 11-30 뒤로가기 그룹은 추출 규칙에서 제외해야 함 (라푼젤02 는 `{"id": "back", "paths": ["뒤로가기"], "exclude": True}` 추가됨). 다른 PSD 를 재추출할 땐 같은 규칙을 먼저 넣을 것
@@ -213,7 +213,7 @@ Downloads/PSD/                   (2026-11-29 폴더 다시 이동 — 아래 구
 - 함정: Fill 을 `<group>` 으로 하면 three.js 가 안쪽 쌓임 순서(groupOrder)를 0 으로 끊음 → `<object3D>`. `partsOf`·DetailWorld 루프는 `userData.fill` 묶음 안까지 찾게 고침
 - 함정: 배경에 붙은 연출(신데렐라 StairGlint·InviteGlow)은 `bgExtra` 로 같이 넣어야 계단과 안 어긋남. 라푼젤 lake-glow 를 빼 두었더니 수평선 위로 떠 보였음 → 배경에 포함
 - 기준점: 받침대가 바닥 그림에 앉아 있는 씬은 그 바닥 높이(컬렉션 860, 인어공주 900), 신데렐라는 시계 가운데(345 — 시계가 벽 원 안에 그대로)
-- **세로로 긴 화면(브라우저 좁게)**: `stageDrop` 만큼 디자인을 화면 아래로 — 3D 는 `camera.setViewOffset`(화면 평면 이동이라 깊이별로 안 어긋남. 카메라·그룹을 옮기면 패럴랙스처럼 어긋남), DOM 은 `Stage` translate. `fillScale` 도 보이는 범위를 그만큼 위로. 신데렐라 `fit: "coverTall"`
+- 세로로 긴 화면의 아래 맞춤은 `stageDrop`을 사용한다. 3D의 `camera.setViewOffset`과 DOM의 `Stage`가 같은 값을 쓰고, `fillScale`도 그만큼 보이는 범위를 보정한다. 신데렐라 01은 화면 비율과 관계없이 방과 시계를 같은 `cover` 프레임에 맞춘다.
 - 함정: 기준점을 아래 끝(1080)에 두면 fillScale 아래 항이 0 으로 나눠져 무한대 → 배경이 사라졌음. 아래 끝은 패럴랙스 여유도 빼고(배율이 튐), 분모가 작으면 건너뜀
 - 함정: 기준점을 깊이 0 평면 기준 하나로 잡으면 먼 레이어(하늘 −600)가 키울 때 아래로 밀려 맨 위에 빈 띠 → `ScenePlanes` 가 깊이별 `Fill` 로 나누고 각자 그 깊이에서 기준점 계산
 - 11-30 복구본의 함정: `scene-products.json` 은 11-30(향수 pad 21 등)인데 향수 이미지는 11-29(pad 없음)라 병이 늘어나 보였음 → 12-01 알라딘 향수는 디자인 그림으로 바꿔 해결
@@ -227,7 +227,7 @@ Downloads/PSD/                   (2026-11-29 폴더 다시 이동 — 아래 구
 ### 2026-12-01~02 디자인 그대로 맞추기 (거울·확대 → 디자인 원본)
 - **사용자 원칙**: "배경 요소를 디자인 파일이랑 똑같이 만들어야지. 왜 재창조해?" — 화면이 디자인과 비율이 달라도 거울 사본·키운 사본으로 **없는 그림을 만들지 말 것**. 먼저 PSD 레이어가 캔버스 밖으로 더 그려져 있는지 확인(컬렉션 없음, 인어공주02 backdrop 위 120px 있음)
 - `StageFrame.fit "coverWide"` + `keepW`·`pad` (`lib/stage.ts` coverScale): 넓은 화면 = 가로 맞춤(위아래만 잘림), 세로로 긴 화면 = keepW 폭이 보이는 데까지 높이에 맞춤. pad = 패럴랙스 여유만큼 더 키움
-  - 컬렉션 `FRAME_COLL` (keepW 1500) — JourneyWorld 3D + Journey 컬렉션 문구 Stage `fit="coverWide"`. 남는 위 빈 곳은 거울 + `topShade`(위로 갈수록 어두운 천장) + 위 거울 속 로고 덮개(MirrorSet patches)
+  - 컬렉션 `FRAME_COLL` (keepW 1500)은 JourneyWorld와 문구의 `Stage frame={FRAME_COLL}`이 공유한다. 위쪽 여백은 거울, `topShade`, 거울에 비친 로고를 가리는 패치로 처리한다.
   - 인어공주01 `MermaidWorld` (keepW 1600, pad 32)
   - 인어공주02: coverWide 는 아래 버튼이 잘려 실패 → 넓은 화면 = contain + backdrop 한 장만 키움(keep 없음 → 겹침 없음), 세로로 긴 화면 = `detailFrame` coverTall + keepW 1300, `FILL.keepTall`(원래 크기 사본은 세로로 긴 화면에서만). DOM 은 `Stage frame={...}` 로 3D 와 같은 프레임
   - `Fill.tsx` 는 카메라 프레임(cf)을 통째로 써야 keepW·pad 까지 같음
@@ -241,12 +241,12 @@ Downloads/PSD/                   (2026-11-29 폴더 다시 이동 — 아래 구
 - 알라딘 01 전등과 하늘 장식의 리사이즈 보정은 PSD 원본 좌표에서 매번 계산해 누적 이동을 방지함.
 - 알라딘 02 반응형에서 양탄자 위에 드러난 `모양 196`·`모양 196 복사`·`모양 197`은 배경 대신 양탄자에 포함해 추출함.
 - 창 크기 변경 시 3D 카메라를 DOM과 같은 배율로 즉시 맞춰 리사이즈 직후의 덜컥거림을 줄임. 장면 전환의 배율 보간은 유지함.
-- 라푼젤 01과 신데렐라 01·02의 거울 사본을 제거함. 원본 배경만 화면과 마우스 이동에 필요한 배율로 맞추며, 신데렐라 02의 호박마차도 깃발과 함께 조정함.
+- 라푼젤 01과 신데렐라 01·02의 거울 사본을 제거했다. 라푼젤 01과 신데렐라 02는 원본 배경을 화면에 맞추며, 신데렐라 02의 호박마차도 깃발과 함께 조정한다.
 - 신데렐라 01 시계 테두리의 얇은 빛 조각(`삼각형 1` 계열)은 방 배경에서 빼고 시계 별 장식에 함께 추출함. PSD의 뒤로가기 그림은 방 배경에서 제외함.
 - 신데렐라 01 벽과 방은 추출 단계에서 합쳐 깃발 아래 기둥 경계에 1px 색이 새어 보이는 현상을 막음.
-- 신데렐라 01은 시계판과 벽 아치를 같은 배율로 맞추고, 넓은 화면에서는 위쪽 장식이 보이는 위치를 기준으로 잡음.
+- 신데렐라 01은 시계판과 벽 아치를 같은 배율로 맞춘다. `CinderellaWorld`의 `fit: "cover"`, `pad: 30`, `topInset: 18`을 사용한다. 넓은 화면에서는 시계 윗장식을 살리고 아래 계단 일부가 잘릴 수 있다. Chrome 1920×930과 1320×925에서 시계 표시를 확인했고, 좁은 화면에서 시계를 클릭해 상세 이동도 확인했다.
 - 라푼젤 02도 원본 배경만 수평선 기준으로 화면에 맞춤. 컬렉션 클로버 아래 세 문구는 PSD에서 직접 추출하고 홀과 같은 `FRAME_COLL`로 표시함.
-- 컬렉션 주소를 `/collection`으로 분리함. 보드는 원본 사다리꼴 윤곽으로 우선 판정하며, 둘레에 클릭 여유를 추가하고 호버 반응을 앞당김.
+- 컬렉션은 `/collection`에서 바로 열리며 전시관 입장과 동화의 뒤로가기도 이 주소로 연결된다. `JourneyWorld` 보드 판정은 PSD 마스크 윤곽을 우선하고, 바깥쪽에 약 18 PSD px의 클릭 여유를 둔다. Chrome에서 네 보드의 호버와 이동을 확인했다.
 - 알라딘 01 향수 호버 연기는 즉시 옅게 나타나고 상승 속도를 높임.
 - 히어로01 왼쪽 담벼락 `tools/make_intro_wall.py`, 히어로02 왼쪽 담벼락 `tools/make_gate_wall.py`(PSD 안에 레이어를 끼워 다시 렌더 → 바뀐 픽셀만) — 둘 다 사용자 지시로 PSD 와 다르게
 - 컬렉션 보드 이동 `PANEL_SHIFT` (High Jewelry +30, Jewelry −16) — 사용자 지시, 작은 유리 전시대 윗끝 가리기
@@ -468,11 +468,12 @@ Downloads/PSD/                   (2026-11-29 폴더 다시 이동 — 아래 구
 - GitHub **공개(Public)** 레포 `vca-fairytale-exhibition`, Vercel 배포 **누구나 접속**(포트폴리오용). 공식 사진·브랜드가 들어 있다는 점은 안내 후 사용자가 공개로 결정 (README 에 비공식·저작권 안내)
 - 레포: https://github.com/ansthddus01-arch/vca-fairytale-exhibition (브랜치 `main`, 저장소 루트 = 이 폴더)
 - 배포: **https://vca-fairytale-exhibition.vercel.app** (Vercel 팀 `ansthddus`, 프로젝트 `vca-fairytale-exhibition`, Root Directory `web`, Next.js, 루트 밖 파일 허용 — 빌드 전 `../assets` 복사)
-- **배포 방법 = GitHub 에 push 하면 자동 배포** (`git add -A; git commit -m "..."; git push`). 상태 확인 `vercel ls vca-fairytale-exhibition --scope ansthddus`
+- GitHub `main`에 커밋을 푸시하면 Vercel이 운영 배포한다. GitHub 커밋의 Vercel 상태가 `success`인지 본 뒤 운영 주소와 변경된 페이지를 확인한다.
+- 2026-12-02 운영 배포 기록. `7bfb8d2`에서 컬렉션과 동화 화면 수정분을 배포하고 `/collection` 및 변경된 레이아웃 데이터를 확인했다. `a286d04`에서 신데렐라 01의 시계와 아치 배율을 수정해 재배포했고 운영 `/cinderella` 응답을 확인했다.
 - 레포에서 빠지는 것(.gitignore): node_modules·.next·public/assets·layout(빌드 때 생성), tools/_inspect, _archive, reference/official 원본 사진(출처는 manifest.json 에)
 - 커밋 작성자 = GitHub 계정명 + GitHub noreply 이메일 (개인 이메일 노출 안 함, 레포 로컬 설정)
 - 설치: Git 2.56.1, GitHub CLI 2.104.0 (`C:\Program Files\GitHub CLI\gh.exe`), Vercel CLI 65.16.0 (npm 전역). 사용자 입력창(`!`)에서 쓸 땐 PATH 갱신 먼저: `$env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')`
-- 주의: 배포 사이트(production)에서는 개발용 기능이 꺼짐 — `/?at=collection` 바로가기, `window.__journey`(check-journey.mjs 가 읽는 값). 배포 사이트 여정 확인은 `BASE=<주소> WHEEL=120 node scripts/shots.mjs /`
+- 운영 컬렉션은 `/collection`에서 확인한다. `/?at=collection`과 `window.__journey`는 개발 환경용이다. 운영에서 성문부터 확인할 때는 실제 스크롤과 입장 버튼을 사용한다.
 
 ## 8-1. 어디를 고치면 되나 (2026-11-29 코드 정리 후)
 
@@ -508,5 +509,6 @@ Downloads/PSD/                   (2026-11-29 폴더 다시 이동 — 아래 구
    - 인어공주 남은 것: 02 이어링 한 짝 PSD 반영, 상세 비눗방울(배경에서 추출 필요), 1906×925 점 위치 사용자 확인
 4-1. **환경 복구**: ✅ Python·npm·sync-assets·shots·check-journey (2026-11-29)
 4-2. **남은 것 (2026-11-29 점검)**: 인어공주_02 한 짝 PSD 수정본(사용자) → 재추출 / 인어공주 상세 비눗방울 / ~~인어공주 상세 점 위치~~ ✅ 11-30 / 공용 UI·사운드·Rive·Lottie(디자인·파일 없음) / 성능·모바일 가로 점검
-4-3. **2026-12-01**: 11-30 작업 복구 ✅ → **GitHub push 안 됨(11-30 작업이 배포 사이트에 없음)** — 이 PC 에 Git 설치 후 commit·push 필요. Python 설치 후 `check_psd_updates.py` (11-30 에 모든 PSD 에 뒤로가기 그룹 복사됨 → 재추출 시 추출 제외 규칙 필요할 수 있음)
+4-3. **2026-12-02**: 복구분과 이번 수정분을 GitHub `main`에 반영하고 Vercel 운영 배포를 확인했다. PSD를 다시 추출할 때는 `check_psd_updates.py`로 최신 여부를 확인하고, 별도 웹 버튼을 쓰는 화면의 PSD 뒤로가기 그림이 배경에 들어가지 않도록 추출 규칙을 확인한다.
+4-4. **2026-12-02 저녁**: 사용자가 신데렐라_02·알라딘_02 PSD 의 X 를 오른쪽 위 모서리로 옮기고 키움(1809~1850, 70~113 = 41×43, 라푼젤02 와 같은 자리). 신데렐라_02 에 뒤로가기 그룹 추가 → `extract_config` close `within` 변경·back 제외, 두 상세 재추출(diff_check: X 자리 차이 0, 남은 차이는 제외한 뒤로가기·버튼뿐), 웹 `CloseButton` 41×43·오른쪽 70·위 70. 1920×1080 디자인 비교 `tools/_inspect/X_디자인_웹_비교.png`. 이 PC 에 Python 3.13.17 + psd-tools 1.27.0 재설치(Git 은 없음)
 5. SPEC 10장 TODO: 제품 설명 문구, 공용 UI, Rive/Lottie, 사운드

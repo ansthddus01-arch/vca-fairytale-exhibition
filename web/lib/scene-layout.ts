@@ -87,8 +87,8 @@ const INTRO_WALL_L: LayoutPart = { id: "wall-l", file: "intro/wall-l.webp", x: 0
  */
 const GATE_WALL_L: LayoutPart = { id: "wall-l", file: "gate/wall-l.webp", x: 0, y: 645, w: 537, h: 125, depth: 0, order: 152.5, layers: 5 };
 
-/** 상세 닫기(X) 그림 = 신데렐라02 PSD 의 클로버 X (assets/layout/cinderella-detail.json close: 35×34) — 2026-11-30 알라딘 X → 신데렐라 X 로 바꿈 (사용자) */
-const CLOSE_ICON = { file: "cinderella-detail/close.webp", w: 35, h: 34 };
+/** 상세 닫기(X) 그림 = 신데렐라02 PSD 의 클로버 X (assets/layout/cinderella-detail.json close: 41×43, 2026-12-02 사용자 수정) — 2026-11-30 알라딘 X → 신데렐라 X 로 바꿈 (사용자) */
+const CLOSE_ICON = { file: "cinderella-detail/close.webp", w: 41, h: 43 };
 
 /**
  * 보드 통째로 옮기기 [dx, dy] (PSD px) — 2026-12-02 사용자 지시 "보드를 클로버 전시대 쪽으로 옮겨서 전시대 위쪽 끊긴 부분이 보이지 않게 가려줘"

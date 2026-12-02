@@ -7,12 +7,12 @@ import { coverScale, FRAME_1080 } from "@/lib/stage";
 /**
  * 상세 닫기(X) 버튼 (2026-12-01 사용자 "x자와 뒤로가기 버튼을 동일선상으로. x자 위치는 우·상단 각 70px씩 비우기").
  * 예전엔 각 상세 PSD 의 닫기 자리에 3D 그림으로 그려 상세마다 위치가 달랐음 → 이제 뒤로가기(BackButton)처럼 화면 모서리 기준 DOM.
- *  - 그림 = 신데렐라02 클로버 X (35×34, 여백 없음), 크기는 PSD px × 화면 배율(뒤로가기와 같은 배율)
- *  - 오른쪽 70px, 세로는 뒤로가기 그림(선 70~108, 가운데 89)과 가운데를 맞춤 → 위 72px
+ *  - 그림 = 신데렐라02 클로버 X (41×43, 여백 없음), 크기는 PSD px × 화면 배율(뒤로가기와 같은 배율)
+ *  - 2026-12-02 사용자가 PSD 에서 X 를 옮기고 키움 (신데렐라02·알라딘02: 1809~1850, 70~113) → 오른쪽 70px, 위 70px
  */
-const ICON = { w: 35, h: 34 };
+const ICON = { w: 41, h: 43 };
 const RIGHT = 70;
-const TOP = 89 - ICON.h / 2;
+const TOP = 70;
 
 const subscribe = (cb: () => void) => {
   addEventListener("resize", cb);
