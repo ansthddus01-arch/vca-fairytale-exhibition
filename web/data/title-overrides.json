@@ -2,11 +2,11 @@
   "_note": "Collection titles follow existing routes: highjewelry → Rapunzel, jewelry → Mermaid.",
   "collection": {
     "panel-jewelry-title": {
-      "file": "titles/collection/earrings.svg",
-      "x": 1360,
-      "y": 402,
-      "w": 285,
-      "h": 220
+      "file": "titles/collection/earrings.webp",
+      "x": 1365,
+      "y": 438,
+      "w": 274,
+      "h": 147
     },
     "panel-fragrance-title": {
       "file": "titles/collection/panel-fragrance-title.webp",
@@ -16,11 +16,11 @@
       "h": 126
     },
     "panel-highjewelry-title": {
-      "file": "titles/collection/necklaces.svg",
-      "x": 310,
-      "y": 399,
-      "w": 327,
-      "h": 220
+      "file": "titles/collection/necklaces.webp",
+      "x": 321,
+      "y": 425,
+      "w": 310,
+      "h": 167
     }
   }
 }

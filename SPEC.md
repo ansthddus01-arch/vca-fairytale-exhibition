@@ -243,6 +243,7 @@ web/                              ← Next.js 16 프로젝트 (npm run dev → p
 - **클릭**: 카메라가 패널 안으로 날아들어 가며 `/[tale]`로 이동
 - **패널 제목 투시** (2026-11-30 사용자 요청): Fragrance 보드의 제목·향수를 **Jewelry 보드 투시에 맞춤**. PSD 에 반영 후 제목 이미지를 다시 뽑음 (`assets/titles/collection/panel-fragrance-title.webp`, `panel-jewelry-title.webp`)
   - **2026-12-01 Jewelry 투시 = 'y' 쪽이 넓고 'J' 쪽이 좁게, Fragrance 투시 = 'e' 쪽이 높고 'F' 쪽이 좁게** (사용자 요청) → `titles/collection/panel-jewelry-title.webp` (1418,420, 216×172) · `panel-fragrance-title.webp` (1269,235, 181×126) 를 `web/data/title-overrides.json` 으로 사용
+  - **2026-12-17 Necklaces · Earrings 제목 = PSD 그대로** (사용자 요청) — PSD 에서 마루 부리 Bold 스마트 오브젝트로 새로 만들고 보드 투시에 맞춤 (Earrings 는 'E' 쪽이 작고 's' 쪽이 높은 사다리꼴). 그 레이어를 2배 크기로 뽑아 `titles/collection/necklaces.webp` (321,425, 310×167) · `earrings.webp` (1365,438, 274×147) 로 사용. 예전 SVG 두 개는 삭제
   - **Watches 시계 = 디자인 그림** (2026-12-01 "워치 이미지 디자인에 맞게") — 공식 사진은 다이얼이 디자인보다 작았음. 공식 사진 교체 표에서 뺌
 - **Fragrance 보드 향수 = 그림자 없는 디자인(PSD) 이미지** (2026-11-30 사용자 요청) — 공식 사진 교체 표(`web/data/scene-products.json`)에서 `panel-fragrance-product` 를 뺌. 나머지 패널 3개는 공식 사진
 - **가운데 받침대 (✅ 2026-11-27, 사용자 요청)**: 컬렉션 도착 후 잔잔한 루프
